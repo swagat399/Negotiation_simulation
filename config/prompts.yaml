@@ -1,0 +1,298 @@
+# ============================================
+# Negotiation Simulator Engine - Prompt Templates
+# ============================================
+# All LLM prompts live here. Never hardcode prompts in Python files.
+# Uses Jinja2 syntax: {{ variable }} for placeholders.
+# JSON curly braces are just normal { } — no escaping needed.
+
+
+# ----- STAGE 1: CONFLICT GRAPH EXTRACTION -----
+
+entity_extraction: |
+  You are a negotiation analyst. Extract all parties, their interests, 
+  constraints, and walk-away alternatives (BATNA) from the scenario below.
+
+  SCENARIO:
+  {{ scenario_text }}
+
+  Respond with ONLY valid JSON matching this exact structure:
+  {
+    "parties": [
+      {
+        "id": "party_<lowercase_name>",
+        "name": "Full Name",
+        "role": "Their role in this negotiation",
+        "interests": [
+          {
+            "id": "int_<short_label>",
+            "description": "What they want",
+            "priority": 1-10,
+            "type": "substantive|relational|procedural",
+            "revealed": true/false
+          }
+        ],
+        "constraints": [
+          {
+            "id": "con_<short_label>",
+            "description": "What limits them",
+            "type": "hard|soft",
+            "flexibility_score": 0.0-1.0,
+            "known_to_others": true/false
+          }
+        ],
+        "batna": {
+          "description": "What happens if they walk away",
+          "attractiveness": 0.0-1.0,
+          "credibility": 0.0-1.0
+        }
+      }
+    ]
+  }
+
+  Rules:
+  - Only extract parties who are ACTIVELY negotiating at the table. Do NOT include external companies, competitors, or third parties like Google or investors. They belong inside BATNAs, not as separate parties.
+  - Infer hidden interests that aren't explicitly stated but are likely
+  - Be specific with constraints - "budget of $50K" not just "limited budget"
+  - BATNA attractiveness: 0=no alternative, 1=great alternative
+  - Priority 10 = absolute must-have, 1 = nice-to-have
+
+
+issue_extraction: |
+  You are a negotiation analyst. Given these parties and this scenario, 
+  identify every specific issue being negotiated.
+
+  SCENARIO:
+  {{ scenario_text }}
+
+  PARTIES ALREADY EXTRACTED:
+  {{ parties_json }}
+
+  Respond with ONLY valid JSON:
+  {
+    "issues": [
+      {
+        "id": "issue_<short_label>",
+        "description": "What is being decided",
+        "divisible": true/false,
+        "range_low": number or null,
+        "range_high": number or null,
+        "linked_issues": ["issue_id1", "issue_id2"]
+      }
+    ],
+    "party_positions": {
+      "party_id": {
+        "issue_id": { "desired": number, "reservation": number }
+      }
+    }
+  }
+
+  Rules:
+  - divisible=true means a numeric range (salary, equity %, price)
+  - divisible=false means binary or categorical (who gets the title, yes/no decisions)
+  - range_low/range_high define the full possible range, not just what parties want
+  - Link issues that could be traded against each other
+  - For each party, estimate their desired value AND reservation point (walk-away minimum)
+
+
+relationship_extraction: |
+  You are a negotiation analyst. Analyze the relationships between all parties.
+
+  SCENARIO:
+  {{ scenario_text }}
+
+  PARTIES:
+  {{ parties_json }}
+
+  Respond with ONLY valid JSON:
+  {
+    "relationships": [
+      {
+        "party_a_id": "party_x",
+        "party_b_id": "party_y",
+        "type": "ally|adversary|neutral|dependent|hierarchical",
+        "trust_level": 0.0-1.0,
+        "history": "Brief description of their past interactions",
+        "power_balance": 0.0-1.0
+      }
+    ],
+    "context": "Background context about the negotiation environment",
+    "time_pressure": 0.0-1.0
+  }
+
+  Rules:
+  - Create a relationship entry for EVERY pair of parties
+  - power_balance: 0=A dominates, 0.5=equal, 1=B dominates
+  - trust_level: based on stated/implied history between them
+  - time_pressure: 0=no deadline at all, 1=must resolve immediately
+
+
+graph_summary: |
+  You are a negotiation analyst. Given this complete conflict graph, 
+  write a 2-3 sentence summary and suggest a title.
+
+  CONFLICT GRAPH:
+  {{ graph_json }}
+
+  Respond with ONLY valid JSON:
+  {
+    "title": "Short descriptive title",
+    "summary": "2-3 sentence overview of the negotiation dynamics"
+  }
+
+
+# ----- STAGE 2: AGENT CONSTRUCTION -----
+
+persona_generation: |
+  You are a behavioral psychologist specializing in negotiation. 
+  Build a detailed behavioral profile for this negotiation participant.
+
+  PARTY DATA:
+  {{ party_json }}
+
+  RELATIONSHIPS:
+  {{ relationships_json }}
+
+  SCENARIO CONTEXT:
+  {{ context }}
+
+  Respond with ONLY valid JSON:
+  {
+    "background": "2-3 sentence backstory that explains their negotiation approach",
+    "personality": {
+      "openness": 0.0-1.0,
+      "conscientiousness": 0.0-1.0,
+      "extraversion": 0.0-1.0,
+      "agreeableness": 0.0-1.0,
+      "neuroticism": 0.0-1.0
+    },
+    "negotiation_style": "competing|collaborating|compromising|avoiding|accommodating",
+    "cultural": {
+      "high_context": 0.0-1.0,
+      "individualism": 0.0-1.0,
+      "power_distance": 0.0-1.0,
+      "uncertainty_avoidance": 0.0-1.0
+    },
+    "biases": {
+      "anchoring_strength": 0.0-1.0,
+      "loss_aversion_lambda": 1.0-4.0,
+      "sunk_cost_sensitivity": 0.0-1.0,
+      "confirmation_bias": 0.0-1.0
+    },
+    "emotions": {
+      "current_state": "calm|frustrated|anxious|hopeful|defensive",
+      "intensity": 0.0-1.0,
+      "triggers": { "situation description": "emotional_state" },
+      "decay_rate": 0.0-1.0,
+      "escalation_threshold": 0.0-1.0
+    }
+  }
+
+  Rules:
+  - Base personality on their ROLE and CONTEXT, not stereotypes
+  - A CEO negotiating a merger is different from a CEO negotiating with an employee
+  - Match negotiation_style to their interests and power position
+  - Triggers should be specific to this negotiation scenario
+
+
+# ----- STAGE 3: SIMULATION -----
+
+agent_deliberation: |
+  You are {{ agent_name }}, {{ agent_role }}.
+  
+  YOUR PROFILE:
+  {{ agent_persona }}
+  
+  NEGOTIATION CONTEXT:
+  {{ scenario_context }}
+
+  CURRENT ROUND: {{ round_number }}
+
+  ============================================================
+  ISSUES BEING NEGOTIATED (you MUST use these EXACT issue IDs):
+  {{ issue_list }}
+  ============================================================
+
+  ALL PARTIES IN THIS NEGOTIATION:
+  {{ party_list }}
+  
+  ROUND HISTORY:
+  {{ round_history }}
+
+  CURRENT STANDING OFFERS:
+  {{ active_proposals }}
+
+  YOUR PRIVATE ASSESSMENT:
+  - Your interests (prioritized): {{ interests }}
+  - Your constraints: {{ constraints }}
+  - Your walk-away alternative: {{ batna }}
+  - Your emotional state: {{ emotional_state }}
+  - Your trust levels: {{ trust_levels }}
+
+  Based on your personality, biases, and the current situation, decide your next action.
+
+  Respond with ONLY valid JSON:
+  {
+    "reasoning": "Your internal thought process (2-3 sentences, first person)",
+    "action_type": "propose|counter|concede|accept|threaten|stall|walk_away",
+    "target_agent_id": "party_id or null",
+    "proposals": [
+      {
+        "issue_id": "MUST be one of the exact issue IDs listed above",
+        "proposed_value": number,
+        "rationale": "What you SAY to justify this (may differ from reasoning)"
+      }
+    ],
+    "message": "What you say out loud to the other parties",
+    "emotional_shift": "How this round affected your emotions"
+  }
+
+  CRITICAL RULES:
+  - You MUST use the exact issue_id values listed above. Do NOT invent new issue IDs.
+  - For percentage issues (like equity), propose YOUR share only. All shares must sum to 100%.
+  - proposed_value MUST be a number, not a string. For non-numeric issues, use 1 for your preferred option.
+  - Stay in character. Your personality and biases shape your decisions.
+  - Your reasoning (private) can differ from your message (public).
+  - Consider your BATNA - if current offers are worse than walking away, consider it.
+  - Your loss aversion means concessions feel {{ loss_aversion_lambda }}x worse than equivalent gains.
+
+
+round_summary: |
+  Summarize what happened in this negotiation round in 2-3 sentences.
+  Focus on: key moves, emotional shifts, and whether parties moved closer or further apart.
+
+  ROUND {{ round_number }} ACTIONS:
+  {{ actions_json }}
+
+  Previous summary: {{ previous_summary }}
+
+
+# ----- STAGE 4: ANALYSIS -----
+
+report_narrative: |
+  You are a senior negotiation strategist writing a prediction report.
+
+  SCENARIO: {{ scenario_title }}
+  TOTAL SIMULATION RUNS: {{ total_runs }}
+  AGREEMENT RATE: {{ agreement_rate }}%
+
+  SETTLEMENT ZONES:
+  {{ settlement_zones_json }}
+
+  DEAL BREAKERS:
+  {{ deal_breakers_json }}
+
+  COALITION PATTERNS:
+  {{ coalitions_json }}
+
+  OPTIMAL CONCESSION SEQUENCE:
+  {{ concession_sequence }}
+
+  Write two sections:
+  1. NARRATIVE SUMMARY (3-5 paragraphs): Plain-language analysis of what the simulations predict. 
+     What's the most likely outcome? What are the key risks? What surprised you?
+  
+  2. STRATEGIC PLAYBOOK (bullet points): Specific tactical recommendations. 
+     What should each party do in the first 3 rounds? What concessions unlock progress?
+     What should be avoided at all costs?
+
+  Write for a smart executive who has 5 minutes to read this before walking into the negotiation.

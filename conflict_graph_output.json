@@ -1,0 +1,264 @@
+{
+  "id": "scenario_bf910321",
+  "title": "Equity Split Negotiation Among Co-Founders",
+  "summary": "The negotiation involves three co-founders, Alice, Bob, and Carol, with differing interests, priorities, and constraints, aiming to reach a mutually acceptable agreement on equity split, vesting schedule, and other key terms. Alice seeks the largest equity share, while Bob and Carol have their own expectations and requirements. The negotiation's outcome will significantly impact the company's future success and the co-founders' working relationships.",
+  "parties": [
+    {
+      "id": "party_alice",
+      "name": "Alice",
+      "role": "CEO",
+      "interests": [
+        {
+          "id": "int_recognition",
+          "description": "Receive the largest equity share for her vision and initial investment",
+          "priority": 10,
+          "type": "substantive",
+          "revealed": true
+        },
+        {
+          "id": "int_fairness",
+          "description": "Perceive the equity split as fair and reflective of her contributions",
+          "priority": 9,
+          "type": "relational",
+          "revealed": true
+        },
+        {
+          "id": "int_financial_return",
+          "description": "Maximize her financial return from the startup",
+          "priority": 8,
+          "type": "substantive",
+          "revealed": false
+        }
+      ],
+      "constraints": [
+        {
+          "id": "con_time_commitment",
+          "description": "Needs to decide on the equity split before considering the Google job offer",
+          "type": "hard",
+          "flexibility_score": 0.2,
+          "known_to_others": true
+        },
+        {
+          "id": "con_initial_investment",
+          "description": "Has already invested $50K from her savings",
+          "type": "hard",
+          "flexibility_score": 0.0,
+          "known_to_others": true
+        }
+      ],
+      "batna": {
+        "description": "Accept the Google job offer paying $200K/year",
+        "attractiveness": 0.8,
+        "credibility": 0.9
+      },
+      "positions": {
+        "issue_equity": 55,
+        "issue_vesting": 24,
+        "issue_leaving": "equity_return",
+        "issue_investment": "equity"
+      },
+      "reservation_points": {
+        "issue_equity": 40,
+        "issue_vesting": 12,
+        "issue_leaving": "equity_vesting",
+        "issue_investment": "convertible_note"
+      }
+    },
+    {
+      "id": "party_bob",
+      "name": "Bob",
+      "role": "CTO",
+      "interests": [
+        {
+          "id": "int_technical_recognition",
+          "description": "Receive recognition for his technical contributions to the startup",
+          "priority": 10,
+          "type": "relational",
+          "revealed": true
+        },
+        {
+          "id": "int_equity_share",
+          "description": "Receive a significant equity share for his work on the MVP",
+          "priority": 9,
+          "type": "substantive",
+          "revealed": true
+        },
+        {
+          "id": "int_avoid_conflict",
+          "description": "Avoid conflict and maintain a positive working relationship with co-founders",
+          "priority": 6,
+          "type": "relational",
+          "revealed": false
+        }
+      ],
+      "constraints": [
+        {
+          "id": "con_technical_irreplaceability",
+          "description": "His technical skills are crucial to the startup's success",
+          "type": "hard",
+          "flexibility_score": 0.1,
+          "known_to_others": true
+        },
+        {
+          "id": "con_alternative_opportunity",
+          "description": "Has a competing job offer with 30% equity from a well-funded competitor",
+          "type": "soft",
+          "flexibility_score": 0.5,
+          "known_to_others": false
+        }
+      ],
+      "batna": {
+        "description": "Join the well-funded competitor as a co-founder with 30% equity",
+        "attractiveness": 0.7,
+        "credibility": 0.8
+      },
+      "positions": {
+        "issue_equity": 35,
+        "issue_vesting": 24,
+        "issue_leaving": "equity_vesting",
+        "issue_investment": "convertible_note"
+      },
+      "reservation_points": {
+        "issue_equity": 25,
+        "issue_vesting": 12,
+        "issue_leaving": "equity_return",
+        "issue_investment": "equity"
+      }
+    },
+    {
+      "id": "party_carol",
+      "name": "Carol",
+      "role": "COO",
+      "interests": [
+        {
+          "id": "int_equity_incentive",
+          "description": "Receive enough equity to justify going full-time",
+          "priority": 10,
+          "type": "substantive",
+          "revealed": true
+        },
+        {
+          "id": "int_vesting_schedule",
+          "description": "Establish a vesting schedule that protects all co-founders",
+          "priority": 8,
+          "type": "procedural",
+          "revealed": true
+        },
+        {
+          "id": "int_industry_connections",
+          "description": "Leverage her industry connections to benefit the startup",
+          "priority": 7,
+          "type": "substantive",
+          "revealed": false
+        }
+      ],
+      "constraints": [
+        {
+          "id": "con_minimum_equity",
+          "description": "Requires at least 20% equity to join full-time",
+          "type": "hard",
+          "flexibility_score": 0.0,
+          "known_to_others": true
+        },
+        {
+          "id": "con_current_commitment",
+          "description": "Currently working part-time and has not committed full-time yet",
+          "type": "soft",
+          "flexibility_score": 0.6,
+          "known_to_others": true
+        }
+      ],
+      "batna": {
+        "description": "Walk away from the startup if the equity split is not satisfactory",
+        "attractiveness": 0.4,
+        "credibility": 0.6
+      },
+      "positions": {
+        "issue_equity": 25,
+        "issue_vesting": 24,
+        "issue_leaving": "equity_vesting",
+        "issue_investment": "convertible_note"
+      },
+      "reservation_points": {
+        "issue_equity": 20,
+        "issue_vesting": 12,
+        "issue_leaving": "equity_return",
+        "issue_investment": "equity"
+      }
+    }
+  ],
+  "issues": [
+    {
+      "id": "issue_equity",
+      "description": "Equity percentage for each co-founder",
+      "divisible": true,
+      "range_low": 0.0,
+      "range_high": 100.0,
+      "linked_issues": [
+        "issue_vesting",
+        "issue_investment"
+      ]
+    },
+    {
+      "id": "issue_vesting",
+      "description": "Vesting schedule (cliff and duration) for co-founders",
+      "divisible": true,
+      "range_low": 0.0,
+      "range_high": 48.0,
+      "linked_issues": [
+        "issue_equity",
+        "issue_leaving"
+      ]
+    },
+    {
+      "id": "issue_leaving",
+      "description": "What happens if a co-founder leaves early",
+      "divisible": false,
+      "range_low": null,
+      "range_high": null,
+      "linked_issues": [
+        "issue_vesting",
+        "issue_equity"
+      ]
+    },
+    {
+      "id": "issue_investment",
+      "description": "Whether Alice's $50K investment should be treated as equity or a convertible note",
+      "divisible": false,
+      "range_low": null,
+      "range_high": null,
+      "linked_issues": [
+        "issue_equity"
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "party_a_id": "party_alice",
+      "party_b_id": "party_bob",
+      "type": "neutral",
+      "trust_level": 0.6,
+      "history": "Alice and Bob have been working together for a few months, with Bob joining after Alice had already started the company. While they have not had any major conflicts, they have not had a chance to develop a strong personal bond either.",
+      "power_balance": 0.4
+    },
+    {
+      "party_a_id": "party_alice",
+      "party_b_id": "party_carol",
+      "type": "dependent",
+      "trust_level": 0.8,
+      "history": "Alice and Carol have a relatively short but positive history, with Carol bringing in valuable connections and customers to the company. Alice appreciates Carol's contributions and is keen to keep her on board.",
+      "power_balance": 0.6
+    },
+    {
+      "party_a_id": "party_bob",
+      "party_b_id": "party_carol",
+      "type": "neutral",
+      "trust_level": 0.5,
+      "history": "Bob and Carol have limited interaction, but they seem to have a cordial relationship. Bob is focused on the technical aspects, while Carol handles business development, so they have not had many opportunities to collaborate or conflict.",
+      "power_balance": 0.5
+    }
+  ],
+  "context": "The negotiation is taking place in a high-stakes environment, with each co-founder having different priorities and expectations. The company's future success depends on finding a mutually acceptable agreement on equity split, vesting schedule, and other key terms.",
+  "time_pressure": 0.7,
+  "tier": 2
+}

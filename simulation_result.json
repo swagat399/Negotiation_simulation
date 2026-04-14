@@ -1,0 +1,2236 @@
+{
+  "run_id": "run_a1c1c29d",
+  "scenario_id": "scenario_95c073f8",
+  "rounds": [
+    {
+      "round_number": 1,
+      "actions": [
+        {
+          "agent_id": "party_alice",
+          "action_type": "propose",
+          "channel": "main_table",
+          "target_agent_id": null,
+          "proposals": [
+            {
+              "issue_id": "issue_equity_alice",
+              "proposed_value": 15.0,
+              "rationale": "As the CEO, I deserve a significant equity share to ensure my interests are aligned with the company's direction. (adjusted by Z3 constraint engine)"
+            },
+            {
+              "issue_id": "issue_equity_bob",
+              "proposed_value": 45.0,
+              "rationale": "Bob's technical expertise is valuable, but I need to ensure he understands the importance of my leadership role. (adjusted by Z3 constraint engine)"
+            },
+            {
+              "issue_id": "issue_equity_carol",
+              "proposed_value": 40.0,
+              "rationale": "Carol's operational expertise is essential, but I need to balance her share with the company's overall equity distribution. (adjusted by Z3 constraint engine)"
+            },
+            {
+              "issue_id": "issue_vesting_cliff",
+              "proposed_value": 6.0,
+              "rationale": "A vesting cliff of 6 months will ensure that all parties are committed to the company's growth and success."
+            },
+            {
+              "issue_id": "issue_vesting_duration",
+              "proposed_value": 36.0,
+              "rationale": "A vesting duration of 36 months will allow all parties to contribute significantly to the company's growth and development."
+            },
+            {
+              "issue_id": "issue_early_leave",
+              "proposed_value": 1.0,
+              "rationale": "If someone leaves early, it will be a significant loss for the company, so it's essential to have a clear understanding of the consequences."
+            },
+            {
+              "issue_id": "issue_investment_treatment",
+              "proposed_value": 1.0,
+              "rationale": "My $50K investment should be treated as equity to ensure my commitment to the company's growth and success."
+            }
+          ],
+          "message": "I'm proposing a fair and reasonable equity distribution: 50% for myself, 20% for Bob, and 15% for Carol. I believe this will ensure our interests are aligned and the company's growth is sustainable.",
+          "reasoning": "I want to maximize my equity share while maintaining control over the company's direction. I'll propose a high equity share for myself, but will be cautious not to alienate Bob and Carol."
+        },
+        {
+          "agent_id": "party_bob",
+          "action_type": "propose",
+          "channel": "main_table",
+          "target_agent_id": "party_alice",
+          "proposals": [
+            {
+              "issue_id": "issue_equity_bob",
+              "proposed_value": 35.0,
+              "rationale": "I believe this is a fair reflection of my technical contributions to the company. (adjusted by Z3 constraint engine)"
+            },
+            {
+              "issue_id": "issue_early_leave",
+              "proposed_value": 1.0,
+              "rationale": "I think this is a reasonable condition to ensure everyone is committed to the company's success."
+            }
+          ],
+          "message": "I think we should consider a 35% equity share for me, reflecting my significant technical contributions to the company. Additionally, I propose we include a condition that if someone leaves early, their shares are forfeited.",
+          "reasoning": "I need to assert my interests and ensure my technical contributions are reflected in the equity split. I'll propose a fair share, and we can negotiate from there."
+        },
+        {
+          "agent_id": "party_carol",
+          "action_type": "propose",
+          "channel": "main_table",
+          "target_agent_id": "party_alice",
+          "proposals": [
+            {
+              "issue_id": "issue_equity_alice",
+              "proposed_value": 30.0,
+              "rationale": "Alice will be taking on significant responsibilities as CEO, and I believe this equity stake is a fair reflection of her role and contributions. (adjusted by Z3 constraint engine)"
+            },
+            {
+              "issue_id": "issue_equity_bob",
+              "proposed_value": 20.0,
+              "rationale": "Bob has been instrumental in shaping our technical vision, and I believe this equity stake is a fair reflection of his role and contributions. (adjusted by Z3 constraint engine)"
+            },
+            {
+              "issue_id": "issue_equity_carol",
+              "proposed_value": 50.0,
+              "rationale": "As COO, I'm taking on significant responsibilities, and I believe this equity stake is a fair reflection of my role and contributions. (adjusted by Z3 constraint engine)"
+            }
+          ],
+          "message": "I think we can find a fair and mutually beneficial solution that works for everyone. I propose that we allocate 30% to Alice, 20% to Bob, and 50% to Carol.",
+          "reasoning": "I need to establish a strong equity stake to justify going full-time, and I'm hopeful that we can find a mutually beneficial solution that works for everyone."
+        }
+      ],
+      "active_proposals": {
+        "issue_equity_alice": 30.0,
+        "issue_equity_bob": 20.0,
+        "issue_equity_carol": 50.0,
+        "issue_vesting_cliff": 6.0,
+        "issue_vesting_duration": 36.0,
+        "issue_early_leave": 1.0,
+        "issue_investment_treatment": 1.0
+      },
+      "agent_emotions": {
+        "party_alice": {
+          "current_state": "hopeful",
+          "intensity": 0.22,
+          "triggers": {
+            "perceived lack of respect from Bob": "defensive",
+            "Carol's support for her proposals": "calm",
+            "threats to her control over the company": "anxious",
+            "offers that meet her financial expectations": "hopeful"
+          },
+          "decay_rate": 0.4,
+          "escalation_threshold": 0.7
+        },
+        "party_bob": {
+          "current_state": "hopeful",
+          "intensity": 0.29,
+          "triggers": {
+            "equity split discussion": "defensive",
+            "recognition of technical skills": "calm",
+            "time pressure": "anxious",
+            "alternative job offers": "hopeful"
+          },
+          "decay_rate": 0.3,
+          "escalation_threshold": 0.7
+        },
+        "party_carol": {
+          "current_state": "hopeful",
+          "intensity": 0.22,
+          "triggers": {
+            "perceived lack of respect for her contributions": "frustrated",
+            "equity split below 20%": "anxious",
+            "vesting schedule that favors other co-founders": "defensive"
+          },
+          "decay_rate": 0.4,
+          "escalation_threshold": 0.7
+        }
+      },
+      "trust_updates": {},
+      "zopa_estimate": {
+        "issue_equity_alice": [
+          30.0,
+          40.0
+        ],
+        "issue_equity_bob": [
+          20.0,
+          25.0
+        ],
+        "issue_equity_carol": [
+          10.0,
+          20.0
+        ],
+        "issue_vesting_cliff": [
+          0.0,
+          3.0
+        ],
+        "issue_vesting_duration": [
+          12.0,
+          18.0
+        ]
+      },
+      "round_summary": "Round 1: Alice propose issue_equity_alice=15.0, issue_equity_bob=45.0, issue_equity_carol=40.0, issue_vesting_cliff=6.0, issue_vesting_duration=36.0, issue_early_leave=1.0, issue_investment_treatment=1.0. Bob propose issue_equity_bob=35.0, issue_early_leave=1.0. Carol propose issue_equity_alice=30.0, issue_equity_bob=20.0, issue_equity_carol=50.0."
+    },
+    {
+      "round_number": 2,
+      "actions": [
+        {
+          "agent_id": "party_alice",
+          "action_type": "propose",
+          "channel": "main_table",
+          "target_agent_id": null,
+          "proposals": [
+            {
+              "issue_id": "issue_equity_alice",
+              "proposed_value": 15.0,
+              "rationale": "I'm open to adjusting my equity share to reflect the company's progress, but I want to maintain a substantial stake. (adjusted by Z3 constraint engine)"
+            },
+            {
+              "issue_id": "issue_vesting_cliff",
+              "proposed_value": 12.0,
+              "rationale": "A slightly longer vesting cliff will allow everyone to contribute more significantly, but I'm keeping it relatively short to encourage early growth."
+            },
+            {
+              "issue_id": "issue_early_leave",
+              "proposed_value": 1.0,
+              "rationale": "No change here; I want to maintain flexibility in case someone leaves early, but I'm open to revisiting this later if needed."
+            }
+          ],
+          "message": "I'm willing to adjust my equity share to 18% and consider a longer vesting cliff of 12 months. This should give everyone a chance to contribute more significantly and share in the company's growth.",
+          "reasoning": "Given the progress, I'm willing to revisit my initial equity proposal to find common ground. However, I must ensure my share remains significant to justify my investment and control."
+        },
+        {
+          "agent_id": "party_bob",
+          "action_type": "propose",
+          "channel": "main_table",
+          "target_agent_id": "party_alice",
+          "proposals": [
+            {
+              "issue_id": "issue_equity_bob",
+              "proposed_value": 32.5,
+              "rationale": "Considering my significant contributions as CTO, I believe I deserve a higher equity share to reflect my value to the company. (adjusted by Z3 constraint engine)"
+            }
+          ],
+          "message": "Alice, considering my technical contributions and the company's reliance on me, I think 32.5% equity for my role is reasonable.",
+          "reasoning": "I need to push for a higher equity share to reflect my technical contributions and maintain control over the technical direction of the company."
+        },
+        {
+          "agent_id": "party_carol",
+          "action_type": "propose",
+          "channel": "main_table",
+          "target_agent_id": "party_alice",
+          "proposals": [
+            {
+              "issue_id": "issue_equity_carol",
+              "proposed_value": 35.0,
+              "rationale": "I believe a 35% stake is fair considering my contributions and my commitment to the company. (adjusted by Z3 constraint engine)"
+            },
+            {
+              "issue_id": "issue_vesting_cliff",
+              "proposed_value": 12.0,
+              "rationale": "A 12-month vesting cliff will give everyone some time to prove themselves before getting locked-in."
+            }
+          ],
+          "message": "I'd like to propose a 35% equity stake for myself, with a 12-month vesting cliff. I believe this is a fair compromise that will help us all grow together.",
+          "reasoning": "I need to push for more equity to justify my full-time commitment, and I'm hoping to find a compromise with Alice and Bob that works for everyone."
+        }
+      ],
+      "active_proposals": {
+        "issue_equity_alice": 15.0,
+        "issue_equity_bob": 32.5,
+        "issue_equity_carol": 35.0,
+        "issue_vesting_cliff": 12.0,
+        "issue_vesting_duration": 36.0,
+        "issue_early_leave": 1.0,
+        "issue_investment_treatment": 1.0
+      },
+      "agent_emotions": {
+        "party_alice": {
+          "current_state": "calm",
+          "intensity": 0.08,
+          "triggers": {
+            "perceived lack of respect from Bob": "defensive",
+            "Carol's support for her proposals": "calm",
+            "threats to her control over the company": "anxious",
+            "offers that meet her financial expectations": "hopeful"
+          },
+          "decay_rate": 0.4,
+          "escalation_threshold": 0.7
+        },
+        "party_bob": {
+          "current_state": "calm",
+          "intensity": 0.14,
+          "triggers": {
+            "equity split discussion": "defensive",
+            "recognition of technical skills": "calm",
+            "time pressure": "anxious",
+            "alternative job offers": "hopeful"
+          },
+          "decay_rate": 0.3,
+          "escalation_threshold": 0.7
+        },
+        "party_carol": {
+          "current_state": "calm",
+          "intensity": 0.08,
+          "triggers": {
+            "perceived lack of respect for her contributions": "frustrated",
+            "equity split below 20%": "anxious",
+            "vesting schedule that favors other co-founders": "defensive"
+          },
+          "decay_rate": 0.4,
+          "escalation_threshold": 0.7
+        }
+      },
+      "trust_updates": {},
+      "zopa_estimate": {
+        "issue_equity_alice": [
+          30.0,
+          40.0
+        ],
+        "issue_equity_bob": [
+          20.0,
+          25.0
+        ],
+        "issue_equity_carol": [
+          10.0,
+          20.0
+        ],
+        "issue_vesting_cliff": [
+          0.0,
+          3.0
+        ],
+        "issue_vesting_duration": [
+          12.0,
+          18.0
+        ]
+      },
+      "round_summary": "Round 2: Alice propose issue_equity_alice=15.0, issue_vesting_cliff=12.0, issue_early_leave=1.0. Bob propose issue_equity_bob=32.5. Carol propose issue_equity_carol=35.0, issue_vesting_cliff=12.0."
+    },
+    {
+      "round_number": 3,
+      "actions": [
+        {
+          "agent_id": "party_alice",
+          "action_type": "propose",
+          "channel": "main_table",
+          "target_agent_id": null,
+          "proposals": [
+            {
+              "issue_id": "issue_equity_alice",
+              "proposed_value": 15.0,
+              "rationale": "I'm a key founder and have contributed significantly to the company's growth and direction. (adjusted by Z3 constraint engine)"
+            },
+            {
+              "issue_id": "issue_equity_bob",
+              "proposed_value": 45.0,
+              "rationale": "Bob's contributions have been valuable, and I want to ensure he remains motivated and invested in the company. (adjusted by Z3 constraint engine)"
+            },
+            {
+              "issue_id": "issue_equity_carol",
+              "proposed_value": 40.0,
+              "rationale": "Carol's leadership has helped stabilize the company, and I appreciate her dedication. (adjusted by Z3 constraint engine)"
+            },
+            {
+              "issue_id": "issue_vesting_cliff",
+              "proposed_value": 9.0,
+              "rationale": "A vesting cliff of 9 months will still allow for a decent return on my investment while giving Bob and Carol more time to meet performance targets."
+            },
+            {
+              "issue_id": "issue_early_leave",
+              "proposed_value": 1.0,
+              "rationale": "We need to have a clear understanding of what happens if someone leaves early."
+            },
+            {
+              "issue_id": "issue_investment_treatment",
+              "proposed_value": 1.0,
+              "rationale": "I want my investment to be treated as equity to maximize my return."
+            }
+          ],
+          "message": "I'm proposing a revised equity split and vesting schedule that benefits everyone. Let's work together to finalize the terms.",
+          "reasoning": "I need to maintain control and maximize my financial return, so I'll propose a slightly more favorable equity split for myself and adjust the vesting schedule to ensure I meet my financial objectives."
+        },
+        {
+          "agent_id": "party_bob",
+          "action_type": "propose",
+          "channel": "main_table",
+          "target_agent_id": "party_bob",
+          "proposals": [
+            {
+              "issue_id": "issue_equity_bob",
+              "proposed_value": 40.0,
+              "rationale": "As the CTO, I believe my technical contributions warrant a significant share of equity, and this will allow me to maintain control over the technical direction of the company. (adjusted by Z3 constraint engine)"
+            },
+            {
+              "issue_id": "issue_vesting_duration",
+              "proposed_value": 24.0,
+              "rationale": "A shorter vesting duration will give me more control over my equity and make me less inclined to leave the company."
+            }
+          ],
+          "message": "I believe I should have a larger equity share, and a shorter vesting duration will allow me to maintain control over my equity.",
+          "reasoning": "I need to protect myself and my contributions to the company, so I will propose a higher equity share for myself, while keeping an eye on the other issues. I also need to be mindful of Alice's and Carol's expectations."
+        },
+        {
+          "agent_id": "party_carol",
+          "action_type": "propose",
+          "channel": "main_table",
+          "target_agent_id": "party_alice",
+          "proposals": [
+            {
+              "issue_id": "issue_equity_carol",
+              "proposed_value": 30.0,
+              "rationale": "Given my significant contributions to business development, I believe a 30% equity stake is fair and reasonable. (adjusted by Z3 constraint engine)"
+            }
+          ],
+          "message": "I'd like to propose a 30% equity stake for myself, which I believe reflects my value to the company and is a fair reflection of my contributions.",
+          "reasoning": "I need to propose a fair equity split that aligns with my contributions and protects my interests. I'll propose a 30% equity stake, which is higher than my previous proposal, but still reasonable given my value to the company."
+        }
+      ],
+      "active_proposals": {
+        "issue_equity_alice": 15.0,
+        "issue_equity_bob": 40.0,
+        "issue_equity_carol": 30.0,
+        "issue_vesting_cliff": 9.0,
+        "issue_vesting_duration": 24.0,
+        "issue_early_leave": 1.0,
+        "issue_investment_treatment": 1.0
+      },
+      "agent_emotions": {
+        "party_alice": {
+          "current_state": "calm",
+          "intensity": 0.03,
+          "triggers": {
+            "perceived lack of respect from Bob": "defensive",
+            "Carol's support for her proposals": "calm",
+            "threats to her control over the company": "anxious",
+            "offers that meet her financial expectations": "hopeful"
+          },
+          "decay_rate": 0.4,
+          "escalation_threshold": 0.7
+        },
+        "party_bob": {
+          "current_state": "calm",
+          "intensity": 0.07,
+          "triggers": {
+            "equity split discussion": "defensive",
+            "recognition of technical skills": "calm",
+            "time pressure": "anxious",
+            "alternative job offers": "hopeful"
+          },
+          "decay_rate": 0.3,
+          "escalation_threshold": 0.7
+        },
+        "party_carol": {
+          "current_state": "calm",
+          "intensity": 0.03,
+          "triggers": {
+            "perceived lack of respect for her contributions": "frustrated",
+            "equity split below 20%": "anxious",
+            "vesting schedule that favors other co-founders": "defensive"
+          },
+          "decay_rate": 0.4,
+          "escalation_threshold": 0.7
+        }
+      },
+      "trust_updates": {},
+      "zopa_estimate": {
+        "issue_equity_alice": [
+          30.0,
+          40.0
+        ],
+        "issue_equity_bob": [
+          20.0,
+          25.0
+        ],
+        "issue_equity_carol": [
+          10.0,
+          20.0
+        ],
+        "issue_vesting_cliff": [
+          0.0,
+          3.0
+        ],
+        "issue_vesting_duration": [
+          12.0,
+          18.0
+        ]
+      },
+      "round_summary": "Round 3: Alice propose issue_equity_alice=15.0, issue_equity_bob=45.0, issue_equity_carol=40.0, issue_vesting_cliff=9.0, issue_early_leave=1.0, issue_investment_treatment=1.0. Bob propose issue_equity_bob=40.0, issue_vesting_duration=24.0. Carol propose issue_equity_carol=30.0."
+    },
+    {
+      "round_number": 4,
+      "actions": [
+        {
+          "agent_id": "party_alice",
+          "action_type": "propose",
+          "channel": "main_table",
+          "target_agent_id": "null",
+          "proposals": [
+            {
+              "issue_id": "issue_equity_alice",
+              "proposed_value": 15.0,
+              "rationale": "Given my significant role as CEO, I believe I deserve a larger share of the equity. (adjusted by Z3 constraint engine)"
+            },
+            {
+              "issue_id": "issue_equity_bob",
+              "proposed_value": 45.0,
+              "rationale": "I'm willing to offer Bob a larger share of the equity to ensure he remains committed to the company. (adjusted by Z3 constraint engine)"
+            },
+            {
+              "issue_id": "issue_equity_carol",
+              "proposed_value": 40.0,
+              "rationale": "Carol's skills are valuable, but I don't want to give her too much equity at the expense of my own share. (adjusted by Z3 constraint engine)"
+            },
+            {
+              "issue_id": "issue_vesting_cliff",
+              "proposed_value": 12.0,
+              "rationale": "I want to ensure that the vesting schedule is fair and reasonable."
+            },
+            {
+              "issue_id": "issue_investment_treatment",
+              "proposed_value": 0.0,
+              "rationale": "I believe my $50K investment should be treated as equity, giving me a stronger claim to the company's future profits."
+            }
+          ],
+          "message": "I'm willing to offer you a larger share of the equity, Bob, but Carol's share will need to be adjusted accordingly. I also believe my investment should be treated as equity, not a convertible note.",
+          "reasoning": "I need to assert my dominance in this negotiation, so I'll push for a higher equity percentage for myself. I'm also concerned about the investment treatment, as I want to maximize my return on investment."
+        },
+        {
+          "agent_id": "party_bob",
+          "action_type": "propose",
+          "channel": "main_table",
+          "target_agent_id": "party_alice",
+          "proposals": [
+            {
+              "issue_id": "issue_equity_bob",
+              "proposed_value": 50.0,
+              "rationale": "Given my technical expertise and the company's reliance on me, I believe I deserve a significant share of the equity."
+            },
+            {
+              "issue_id": "issue_vesting_cliff",
+              "proposed_value": 18.0,
+              "rationale": "I think a vesting cliff of 18 months is reasonable, allowing the company to gauge my commitment and progress."
+            },
+            {
+              "issue_id": "issue_early_leave",
+              "proposed_value": 2.0,
+              "rationale": "If someone leaves early, I think it's only fair that they forfeit half of their equity."
+            },
+            {
+              "issue_id": "issue_investment_treatment",
+              "proposed_value": 0.0,
+              "rationale": "I believe Alice's $50K investment should be treated as a convertible note, not equity."
+            }
+          ],
+          "message": "I propose a 50% equity share for myself, a vesting cliff of 18 months, and early leave penalties. I also suggest treating Alice's investment as a convertible note.",
+          "reasoning": "I'll try to anchor the equity percentage discussion with a strong opening offer, considering my technical contributions and the current proposals."
+        },
+        {
+          "agent_id": "party_carol",
+          "action_type": "propose",
+          "channel": "main_table",
+          "target_agent_id": "party_alice",
+          "proposals": [
+            {
+              "issue_id": "issue_equity_carol",
+              "proposed_value": 35.0,
+              "rationale": "I believe my contributions warrant a 35% equity stake. (adjusted by Z3 constraint engine)"
+            }
+          ],
+          "message": "I'd like to propose a significant equity stake for myself to reflect my value to the company. Let's discuss this proposal.",
+          "reasoning": "I want to take a strong stance on equity to justify my full-time commitment. I'll propose a higher equity percentage for myself and see how the others respond."
+        }
+      ],
+      "active_proposals": {
+        "issue_equity_alice": 15.0,
+        "issue_equity_bob": 50.0,
+        "issue_equity_carol": 35.0,
+        "issue_vesting_cliff": 18.0,
+        "issue_vesting_duration": 24.0,
+        "issue_early_leave": 2.0,
+        "issue_investment_treatment": 0.0
+      },
+      "agent_emotions": {
+        "party_alice": {
+          "current_state": "calm",
+          "intensity": 0.01,
+          "triggers": {
+            "perceived lack of respect from Bob": "defensive",
+            "Carol's support for her proposals": "calm",
+            "threats to her control over the company": "anxious",
+            "offers that meet her financial expectations": "hopeful"
+          },
+          "decay_rate": 0.4,
+          "escalation_threshold": 0.7
+        },
+        "party_bob": {
+          "current_state": "calm",
+          "intensity": 0.03,
+          "triggers": {
+            "equity split discussion": "defensive",
+            "recognition of technical skills": "calm",
+            "time pressure": "anxious",
+            "alternative job offers": "hopeful"
+          },
+          "decay_rate": 0.3,
+          "escalation_threshold": 0.7
+        },
+        "party_carol": {
+          "current_state": "calm",
+          "intensity": 0.01,
+          "triggers": {
+            "perceived lack of respect for her contributions": "frustrated",
+            "equity split below 20%": "anxious",
+            "vesting schedule that favors other co-founders": "defensive"
+          },
+          "decay_rate": 0.4,
+          "escalation_threshold": 0.7
+        }
+      },
+      "trust_updates": {},
+      "zopa_estimate": {
+        "issue_equity_alice": [
+          30.0,
+          40.0
+        ],
+        "issue_equity_bob": [
+          20.0,
+          25.0
+        ],
+        "issue_equity_carol": [
+          10.0,
+          20.0
+        ],
+        "issue_vesting_cliff": [
+          0.0,
+          3.0
+        ],
+        "issue_vesting_duration": [
+          12.0,
+          18.0
+        ]
+      },
+      "round_summary": "Round 4: Alice propose issue_equity_alice=15.0, issue_equity_bob=45.0, issue_equity_carol=40.0, issue_vesting_cliff=12.0, issue_investment_treatment=0.0. Bob propose issue_equity_bob=50.0, issue_vesting_cliff=18.0, issue_early_leave=2.0, issue_investment_treatment=0.0. Carol propose issue_equity_carol=35.0."
+    },
+    {
+      "round_number": 5,
+      "actions": [
+        {
+          "agent_id": "party_alice",
+          "action_type": "propose",
+          "channel": "main_table",
+          "target_agent_id": "party_bob",
+          "proposals": [
+            {
+              "issue_id": "issue_equity_alice",
+              "proposed_value": 15.0,
+              "rationale": "Given the current offers, I'm willing to compromise on my equity percentage to 17% to see if we can find a middle ground. (adjusted by Z3 constraint engine)"
+            },
+            {
+              "issue_id": "issue_equity_bob",
+              "proposed_value": 45.0,
+              "rationale": "I'm willing to offer Bob a slightly higher equity percentage to see if he can find more concessions to make on the vesting schedule and early leave clauses. (adjusted by Z3 constraint engine)"
+            },
+            {
+              "issue_id": "issue_equity_carol",
+              "proposed_value": 40.0,
+              "rationale": "I'll propose a slightly lower equity percentage for Carol to see if she can find more concessions to make on the investment treatment and vesting duration clauses. (adjusted by Z3 constraint engine)"
+            }
+          ],
+          "message": "I'm willing to compromise on my equity percentage to 17% if we can find a middle ground on the vesting schedule and early leave clauses.",
+          "reasoning": "I need to maintain control over the company's direction and maximize my financial return on investment. Considering the current offers, I'm not satisfied with the equity split and vesting schedule, so I'll push for more."
+        },
+        {
+          "agent_id": "party_bob",
+          "action_type": "propose",
+          "channel": "main_table",
+          "target_agent_id": "party_alice",
+          "proposals": [
+            {
+              "issue_id": "issue_equity_bob",
+              "proposed_value": 55.0,
+              "rationale": "I've driven significant technical value for the company, and this increase reflects my importance to the team. (adjusted by Z3 constraint engine)"
+            },
+            {
+              "issue_id": "issue_vesting_cliff",
+              "proposed_value": 12.0,
+              "rationale": "A vesting cliff of 12 months aligns with my expectations and will motivate me to continue delivering excellent results."
+            }
+          ],
+          "message": "I'd like to propose a 55% equity stake for myself, with a 12-month vesting cliff. This reflects my technical contributions and will drive my continued success with the company.",
+          "reasoning": "I'm pleased with the current standing offers, but I believe I deserve more equity for my technical contributions. I'll propose a significant increase in my equity percentage, while also addressing other important issues."
+        },
+        {
+          "agent_id": "party_carol",
+          "action_type": "propose",
+          "channel": "main_table",
+          "target_agent_id": "null",
+          "proposals": [
+            {
+              "issue_id": "issue_equity_carol",
+              "proposed_value": 40.0,
+              "rationale": "I believe my contributions will be invaluable, and this equity percentage reflects my commitment to the company's growth and success. (adjusted by Z3 constraint engine)"
+            },
+            {
+              "issue_id": "issue_vesting_cliff",
+              "proposed_value": 12.0,
+              "rationale": "A vesting schedule with a 12-month cliff will ensure everyone's interests are protected while allowing for flexibility in case of unexpected circumstances."
+            }
+          ],
+          "message": "I believe we can find a mutually beneficial solution that reflects our individual contributions. I propose 40% equity for me, with a vesting schedule that includes a 12-month cliff.",
+          "reasoning": "I need to assert my value to justify my full-time commitment, so I'll propose a higher equity percentage than what's currently on the table. I'll also suggest a vesting schedule that protects everyone's interests."
+        }
+      ],
+      "active_proposals": {
+        "issue_equity_alice": 15.0,
+        "issue_equity_bob": 55.0,
+        "issue_equity_carol": 40.0,
+        "issue_vesting_cliff": 12.0,
+        "issue_vesting_duration": 24.0,
+        "issue_early_leave": 2.0,
+        "issue_investment_treatment": 0.0
+      },
+      "agent_emotions": {
+        "party_alice": {
+          "current_state": "calm",
+          "intensity": 0.01,
+          "triggers": {
+            "perceived lack of respect from Bob": "defensive",
+            "Carol's support for her proposals": "calm",
+            "threats to her control over the company": "anxious",
+            "offers that meet her financial expectations": "hopeful"
+          },
+          "decay_rate": 0.4,
+          "escalation_threshold": 0.7
+        },
+        "party_bob": {
+          "current_state": "calm",
+          "intensity": 0.01,
+          "triggers": {
+            "equity split discussion": "defensive",
+            "recognition of technical skills": "calm",
+            "time pressure": "anxious",
+            "alternative job offers": "hopeful"
+          },
+          "decay_rate": 0.3,
+          "escalation_threshold": 0.7
+        },
+        "party_carol": {
+          "current_state": "calm",
+          "intensity": 0.01,
+          "triggers": {
+            "perceived lack of respect for her contributions": "frustrated",
+            "equity split below 20%": "anxious",
+            "vesting schedule that favors other co-founders": "defensive"
+          },
+          "decay_rate": 0.4,
+          "escalation_threshold": 0.7
+        }
+      },
+      "trust_updates": {},
+      "zopa_estimate": {
+        "issue_equity_alice": [
+          30.0,
+          40.0
+        ],
+        "issue_equity_bob": [
+          20.0,
+          25.0
+        ],
+        "issue_equity_carol": [
+          10.0,
+          20.0
+        ],
+        "issue_vesting_cliff": [
+          0.0,
+          3.0
+        ],
+        "issue_vesting_duration": [
+          12.0,
+          18.0
+        ]
+      },
+      "round_summary": "Round 5: Alice propose issue_equity_alice=15.0, issue_equity_bob=45.0, issue_equity_carol=40.0. Bob propose issue_equity_bob=55.0, issue_vesting_cliff=12.0. Carol propose issue_equity_carol=40.0, issue_vesting_cliff=12.0."
+    },
+    {
+      "round_number": 6,
+      "actions": [
+        {
+          "agent_id": "party_alice",
+          "action_type": "propose",
+          "channel": "main_table",
+          "target_agent_id": null,
+          "proposals": [
+            {
+              "issue_id": "issue_equity_alice",
+              "proposed_value": 15.0,
+              "rationale": "As the CEO, I believe I deserve a larger share of the company's equity to maintain control over its direction. (adjusted by Z3 constraint engine)"
+            },
+            {
+              "issue_id": "issue_equity_bob",
+              "proposed_value": 45.0,
+              "rationale": "While Bob's technical expertise is crucial, I don't think he should have the largest share of equity. (adjusted by Z3 constraint engine)"
+            },
+            {
+              "issue_id": "issue_equity_carol",
+              "proposed_value": 40.0,
+              "rationale": "Carol's operational experience is valuable, but I don't think she should have the largest share of equity either. (adjusted by Z3 constraint engine)"
+            },
+            {
+              "issue_id": "issue_vesting_cliff",
+              "proposed_value": 18.0,
+              "rationale": "A longer vesting cliff will give me more control over the company's direction and allow for more flexibility in terms of equity distribution."
+            },
+            {
+              "issue_id": "issue_vesting_duration",
+              "proposed_value": 36.0,
+              "rationale": "A longer vesting duration will give me more time to ensure that the company is on track before the equity is fully vested."
+            }
+          ],
+          "message": "I'm willing to compromise on the equity split, but I need to see a more equitable distribution of shares. I suggest we revisit the vesting schedule to ensure that it aligns with our company's goals and values.",
+          "reasoning": "I need to maintain control over the company's direction and maximize my financial return on my $50K investment. Given the current standing offers, I think it's time to push harder on the equity split and vesting schedule."
+        },
+        {
+          "agent_id": "party_bob",
+          "action_type": "counter",
+          "channel": "main_table",
+          "target_agent_id": "party_alice",
+          "proposals": [
+            {
+              "issue_id": "issue_equity_bob",
+              "proposed_value": 45.0,
+              "rationale": "I deserve a significant share of equity due to my technical contributions and the company's reliance on my expertise. (adjusted by Z3 constraint engine)"
+            },
+            {
+              "issue_id": "issue_vesting_cliff",
+              "proposed_value": 15.0,
+              "rationale": "A shorter vesting cliff will allow me to gain control over the technical direction of the company sooner."
+            }
+          ],
+          "message": "Alice, I believe my proposal is fair considering my contributions to the company. I'm willing to compromise on the vesting schedule, but I need a higher equity percentage.",
+          "reasoning": "Given the current offers, I believe I can negotiate a better deal for myself. I'm concerned about the equity percentage and want to push for a higher share. I'll counter with a proposal that maintains autonomy and recognizes my technical contributions."
+        },
+        {
+          "agent_id": "party_carol",
+          "action_type": "propose",
+          "channel": "main_table",
+          "target_agent_id": null,
+          "proposals": [
+            {
+              "issue_id": "issue_equity_carol",
+              "proposed_value": 25.0,
+              "rationale": "Given my value to the company, I believe this is a fair and reasonable request considering my full-time commitment. (adjusted by Z3 constraint engine)"
+            },
+            {
+              "issue_id": "issue_vesting_cliff",
+              "proposed_value": 9.0,
+              "rationale": "A vesting schedule with a cliff of 9 months will ensure everyone's interests are protected while allowing for some flexibility."
+            }
+          ],
+          "message": "I'd like to propose a 25% equity stake for myself, with a vesting schedule that includes a cliff of 9 months. This will allow us to balance our interests while contributing to the company's growth.",
+          "reasoning": "I need to secure at least 20% equity to justify going full-time, while also being mindful of my methodical and detail-oriented approach to deal terms. I want to propose a compromise that addresses my concerns and contributes to the company's growth."
+        }
+      ],
+      "active_proposals": {
+        "issue_equity_alice": 15.0,
+        "issue_equity_bob": 45.0,
+        "issue_equity_carol": 25.0,
+        "issue_vesting_cliff": 9.0,
+        "issue_vesting_duration": 36.0,
+        "issue_early_leave": 2.0,
+        "issue_investment_treatment": 0.0
+      },
+      "agent_emotions": {
+        "party_alice": {
+          "current_state": "calm",
+          "intensity": 0.04,
+          "triggers": {
+            "perceived lack of respect from Bob": "defensive",
+            "Carol's support for her proposals": "calm",
+            "threats to her control over the company": "anxious",
+            "offers that meet her financial expectations": "hopeful"
+          },
+          "decay_rate": 0.4,
+          "escalation_threshold": 0.7
+        },
+        "party_bob": {
+          "current_state": "calm",
+          "intensity": 0.01,
+          "triggers": {
+            "equity split discussion": "defensive",
+            "recognition of technical skills": "calm",
+            "time pressure": "anxious",
+            "alternative job offers": "hopeful"
+          },
+          "decay_rate": 0.3,
+          "escalation_threshold": 0.7
+        },
+        "party_carol": {
+          "current_state": "calm",
+          "intensity": 0.06,
+          "triggers": {
+            "perceived lack of respect for her contributions": "frustrated",
+            "equity split below 20%": "anxious",
+            "vesting schedule that favors other co-founders": "defensive"
+          },
+          "decay_rate": 0.4,
+          "escalation_threshold": 0.7
+        }
+      },
+      "trust_updates": {},
+      "zopa_estimate": {
+        "issue_equity_alice": [
+          30.0,
+          40.0
+        ],
+        "issue_equity_bob": [
+          20.0,
+          25.0
+        ],
+        "issue_equity_carol": [
+          10.0,
+          20.0
+        ],
+        "issue_vesting_cliff": [
+          0.0,
+          3.0
+        ],
+        "issue_vesting_duration": [
+          12.0,
+          18.0
+        ]
+      },
+      "round_summary": "Round 6: Alice propose issue_equity_alice=15.0, issue_equity_bob=45.0, issue_equity_carol=40.0, issue_vesting_cliff=18.0, issue_vesting_duration=36.0. Bob counter issue_equity_bob=45.0, issue_vesting_cliff=15.0. Carol propose issue_equity_carol=25.0, issue_vesting_cliff=9.0."
+    },
+    {
+      "round_number": 7,
+      "actions": [
+        {
+          "agent_id": "party_alice",
+          "action_type": "propose",
+          "channel": "main_table",
+          "target_agent_id": null,
+          "proposals": [
+            {
+              "issue_id": "issue_equity_alice",
+              "proposed_value": 15.0,
+              "rationale": "I'm increasing my equity percentage to reflect my role as CEO and my significant investment in the company. (adjusted by Z3 constraint engine)"
+            },
+            {
+              "issue_id": "issue_equity_bob",
+              "proposed_value": 45.0,
+              "rationale": "I'm willing to compromise on Bob's equity share to maintain a balance with Carol's share. (adjusted by Z3 constraint engine)"
+            },
+            {
+              "issue_id": "issue_equity_carol",
+              "proposed_value": 40.0,
+              "rationale": "I'm reducing Carol's equity share to maintain a balance with Bob's share and to ensure the company's direction remains under my control. (adjusted by Z3 constraint engine)"
+            },
+            {
+              "issue_id": "issue_vesting_cliff",
+              "proposed_value": 12.0,
+              "rationale": "This vesting schedule cliff is reasonable and allows for a balance between vesting and cliff."
+            },
+            {
+              "issue_id": "issue_vesting_duration",
+              "proposed_value": 24.0,
+              "rationale": "This vesting duration is reasonable and allows for a balance between vesting and cliff."
+            },
+            {
+              "issue_id": "issue_early_leave",
+              "proposed_value": 1.0,
+              "rationale": "This is a standard clause that protects the company's interests."
+            },
+            {
+              "issue_id": "issue_investment_treatment",
+              "proposed_value": 1.0,
+              "rationale": "Treating my investment as equity is the most favorable option for me."
+            }
+          ],
+          "message": "I'm proposing a revised equity split and vesting schedule that reflects my role as CEO and my significant investment in the company.",
+          "reasoning": "I'm thinking that I need to assert my authority and protect my investment return. I'll increase my equity share and propose a more favorable vesting schedule."
+        },
+        {
+          "agent_id": "party_bob",
+          "action_type": "propose",
+          "channel": "main_table",
+          "target_agent_id": "party_alice",
+          "proposals": [
+            {
+              "issue_id": "issue_equity_bob",
+              "proposed_value": 55.0,
+              "rationale": "Given my technical expertise and the company's success, I believe I deserve a larger equity share. (adjusted by Z3 constraint engine)"
+            }
+          ],
+          "message": "Alice, I'd like to propose a more equitable split. I believe my technical contributions warrant a 55% equity share.",
+          "reasoning": "I need to assert my interests and protect my technical contributions. I'll propose a significant equity share for myself and test Alice's willingness to compromise."
+        },
+        {
+          "agent_id": "party_carol",
+          "action_type": "propose",
+          "channel": "main_table",
+          "target_agent_id": "party_alice",
+          "proposals": [
+            {
+              "issue_id": "issue_equity_carol",
+              "proposed_value": 40.0,
+              "rationale": "I believe my contributions warrant a higher equity stake, aligning with my full-time commitment. (adjusted by Z3 constraint engine)"
+            },
+            {
+              "issue_id": "issue_vesting_cliff",
+              "proposed_value": 12.0,
+              "rationale": "A vesting schedule with a cliff of 12 months provides enough time for everyone to contribute meaningfully."
+            }
+          ],
+          "message": "I'd like to propose a 40% equity stake for myself, with a vesting schedule that has a cliff of 12 months. This should give everyone enough time to contribute and vest their shares accordingly.",
+          "reasoning": "I need to focus on getting a fair equity split that justifies my full-time commitment, while also establishing a vesting schedule that protects everyone's interests. I'll try to find a compromise that satisfies both sides."
+        }
+      ],
+      "active_proposals": {
+        "issue_equity_alice": 15.0,
+        "issue_equity_bob": 55.0,
+        "issue_equity_carol": 40.0,
+        "issue_vesting_cliff": 12.0,
+        "issue_vesting_duration": 24.0,
+        "issue_early_leave": 1.0,
+        "issue_investment_treatment": 1.0
+      },
+      "agent_emotions": {
+        "party_alice": {
+          "current_state": "calm",
+          "intensity": 0.01,
+          "triggers": {
+            "perceived lack of respect from Bob": "defensive",
+            "Carol's support for her proposals": "calm",
+            "threats to her control over the company": "anxious",
+            "offers that meet her financial expectations": "hopeful"
+          },
+          "decay_rate": 0.4,
+          "escalation_threshold": 0.7
+        },
+        "party_bob": {
+          "current_state": "calm",
+          "intensity": 0.01,
+          "triggers": {
+            "equity split discussion": "defensive",
+            "recognition of technical skills": "calm",
+            "time pressure": "anxious",
+            "alternative job offers": "hopeful"
+          },
+          "decay_rate": 0.3,
+          "escalation_threshold": 0.7
+        },
+        "party_carol": {
+          "current_state": "calm",
+          "intensity": 0.02,
+          "triggers": {
+            "perceived lack of respect for her contributions": "frustrated",
+            "equity split below 20%": "anxious",
+            "vesting schedule that favors other co-founders": "defensive"
+          },
+          "decay_rate": 0.4,
+          "escalation_threshold": 0.7
+        }
+      },
+      "trust_updates": {},
+      "zopa_estimate": {
+        "issue_equity_alice": [
+          30.0,
+          40.0
+        ],
+        "issue_equity_bob": [
+          20.0,
+          25.0
+        ],
+        "issue_equity_carol": [
+          10.0,
+          20.0
+        ],
+        "issue_vesting_cliff": [
+          0.0,
+          3.0
+        ],
+        "issue_vesting_duration": [
+          12.0,
+          18.0
+        ]
+      },
+      "round_summary": "Round 7: Alice propose issue_equity_alice=15.0, issue_equity_bob=45.0, issue_equity_carol=40.0, issue_vesting_cliff=12.0, issue_vesting_duration=24.0, issue_early_leave=1.0, issue_investment_treatment=1.0. Bob propose issue_equity_bob=55.0. Carol propose issue_equity_carol=40.0, issue_vesting_cliff=12.0."
+    },
+    {
+      "round_number": 8,
+      "actions": [
+        {
+          "agent_id": "party_alice",
+          "action_type": "propose",
+          "channel": "main_table",
+          "target_agent_id": null,
+          "proposals": [
+            {
+              "issue_id": "issue_equity_alice",
+              "proposed_value": 15.0,
+              "rationale": "I'm willing to compromise slightly on my equity percentage to find common ground with the other parties. (adjusted by Z3 constraint engine)"
+            },
+            {
+              "issue_id": "issue_vesting_cliff",
+              "proposed_value": 15.0,
+              "rationale": "A shorter vesting cliff period will incentivize the team to work harder and ensure the company's growth."
+            },
+            {
+              "issue_id": "issue_investment_treatment",
+              "proposed_value": 1.0,
+              "rationale": "Treating my $50K investment as equity will align my interests with the company's growth and success."
+            }
+          ],
+          "message": "Let's revisit the core issues and find a mutually beneficial solution. My revised proposal is: 17% equity for me, 43% for Bob, 40% for Carol, a 15-month vesting cliff, and treating my investment as equity.",
+          "reasoning": "I'm considering the current state of the negotiation and my priorities. I need to maximize my financial return and maintain control, but I also need to be strategic and consider the other parties' concessions. My first offer anchored the thinking, and I'm still confident in my initial proposal."
+        },
+        {
+          "agent_id": "party_bob",
+          "action_type": "propose",
+          "channel": "main_table",
+          "target_agent_id": null,
+          "proposals": [
+            {
+              "issue_id": "issue_equity_bob",
+              "proposed_value": 60.0,
+              "rationale": "I've contributed significantly to the company's technical direction, and this share reflects my value. (adjusted by Z3 constraint engine)"
+            },
+            {
+              "issue_id": "issue_vesting_cliff",
+              "proposed_value": 9.0,
+              "rationale": "A shorter vesting schedule will ensure I'm fairly rewarded for my contributions and maintain control over the company's technical direction."
+            }
+          ],
+          "message": "I'd like to propose a 60% equity share for myself and a vesting schedule cliff of 9 months. This will ensure my contributions are recognized and valued within the company.",
+          "reasoning": "Given the current standing offers and the pressure from competing job offers, I need to assert my interests and push for a more favorable deal. I'll keep my equity share high and focus on getting a shorter vesting schedule."
+        },
+        {
+          "agent_id": "party_carol",
+          "action_type": "propose",
+          "channel": "main_table",
+          "target_agent_id": "null",
+          "proposals": [
+            {
+              "issue_id": "issue_equity_carol",
+              "proposed_value": 50.0,
+              "rationale": "Given my significant contributions to the company, I believe I deserve a higher equity percentage to justify my full-time commitment. (adjusted by Z3 constraint engine)"
+            }
+          ],
+          "message": "I'd like to propose a slight adjustment to the equity split, considering my role as COO and my contributions to the company.",
+          "reasoning": "I'm thinking that my current equity percentage of 40% is too low, given my contributions to the company. I want to negotiate for a higher percentage to justify going full-time."
+        }
+      ],
+      "active_proposals": {
+        "issue_equity_alice": 15.0,
+        "issue_equity_bob": 60.0,
+        "issue_equity_carol": 50.0,
+        "issue_vesting_cliff": 9.0,
+        "issue_vesting_duration": 24.0,
+        "issue_early_leave": 1.0,
+        "issue_investment_treatment": 1.0
+      },
+      "agent_emotions": {
+        "party_alice": {
+          "current_state": "calm",
+          "intensity": 0.01,
+          "triggers": {
+            "perceived lack of respect from Bob": "defensive",
+            "Carol's support for her proposals": "calm",
+            "threats to her control over the company": "anxious",
+            "offers that meet her financial expectations": "hopeful"
+          },
+          "decay_rate": 0.4,
+          "escalation_threshold": 0.7
+        },
+        "party_bob": {
+          "current_state": "calm",
+          "intensity": 0.01,
+          "triggers": {
+            "equity split discussion": "defensive",
+            "recognition of technical skills": "calm",
+            "time pressure": "anxious",
+            "alternative job offers": "hopeful"
+          },
+          "decay_rate": 0.3,
+          "escalation_threshold": 0.7
+        },
+        "party_carol": {
+          "current_state": "calm",
+          "intensity": 0.01,
+          "triggers": {
+            "perceived lack of respect for her contributions": "frustrated",
+            "equity split below 20%": "anxious",
+            "vesting schedule that favors other co-founders": "defensive"
+          },
+          "decay_rate": 0.4,
+          "escalation_threshold": 0.7
+        }
+      },
+      "trust_updates": {},
+      "zopa_estimate": {
+        "issue_equity_alice": [
+          30.0,
+          40.0
+        ],
+        "issue_equity_bob": [
+          20.0,
+          25.0
+        ],
+        "issue_equity_carol": [
+          10.0,
+          20.0
+        ],
+        "issue_vesting_cliff": [
+          0.0,
+          3.0
+        ],
+        "issue_vesting_duration": [
+          12.0,
+          18.0
+        ]
+      },
+      "round_summary": "Round 8: Alice propose issue_equity_alice=15.0, issue_vesting_cliff=15.0, issue_investment_treatment=1.0. Bob propose issue_equity_bob=60.0, issue_vesting_cliff=9.0. Carol propose issue_equity_carol=50.0."
+    },
+    {
+      "round_number": 9,
+      "actions": [
+        {
+          "agent_id": "party_alice",
+          "action_type": "counter",
+          "channel": "main_table",
+          "target_agent_id": "party_bob",
+          "proposals": [
+            {
+              "issue_id": "issue_equity_alice",
+              "proposed_value": 15.0,
+              "rationale": "Given the current proposals, I believe 20% is a fair share considering my investment and role as CEO. (adjusted by Z3 constraint engine)"
+            },
+            {
+              "issue_id": "issue_equity_bob",
+              "proposed_value": 45.0,
+              "rationale": "Bob is getting a large share, but I'm willing to compromise to keep him on board. (adjusted by Z3 constraint engine)"
+            },
+            {
+              "issue_id": "issue_equity_carol",
+              "proposed_value": 40.0,
+              "rationale": "Carol is essential to the company's operations, so I'm giving her a decent share. (adjusted by Z3 constraint engine)"
+            },
+            {
+              "issue_id": "issue_vesting_cliff",
+              "proposed_value": 12.0,
+              "rationale": "This is a reasonable vesting schedule that still allows for growth and flexibility."
+            },
+            {
+              "issue_id": "issue_investment_treatment",
+              "proposed_value": 1.0,
+              "rationale": "I need to ensure my investment is treated as equity for maximum return."
+            }
+          ],
+          "message": "I'm willing to work with you both to find a compromise, but I need to see a more balanced distribution of equity and a vesting schedule that makes sense for the company's growth.",
+          "reasoning": "I need to maintain control and maximize my return on investment, so I'll propose a counteroffer that still gives me a significant share of equity and addresses my concerns about the vesting schedule and investment treatment."
+        },
+        {
+          "agent_id": "party_bob",
+          "action_type": "propose",
+          "channel": "main_table",
+          "target_agent_id": "party_alice",
+          "proposals": [
+            {
+              "issue_id": "issue_equity_bob",
+              "proposed_value": 55.0,
+              "rationale": "Considering my significant contributions as the CTO, I believe 55% is a fair share of the equity. (adjusted by Z3 constraint engine)"
+            }
+          ],
+          "message": "Hey Alice, I'd like to discuss the equity share. I'm thinking of proposing a 55% share for myself, considering my strong technical background and the value I've added to the company.",
+          "reasoning": "I need to address the equity share immediately, as it's a critical aspect of my compensation. I'll propose a 55% equity share for myself, which is a reasonable increase from the current 45% but still leaves room for negotiation with Alice."
+        },
+        {
+          "agent_id": "party_carol",
+          "action_type": "propose",
+          "channel": "main_table",
+          "target_agent_id": null,
+          "proposals": [
+            {
+              "issue_id": "issue_equity_alice",
+              "proposed_value": 15.0,
+              "rationale": "Alice's current equity percentage remains unchanged from her previous proposal. (adjusted by Z3 constraint engine)"
+            },
+            {
+              "issue_id": "issue_equity_bob",
+              "proposed_value": 35.0,
+              "rationale": "I'm willing to compromise on Bob's equity percentage to reach a balanced equity split. (adjusted by Z3 constraint engine)"
+            },
+            {
+              "issue_id": "issue_equity_carol",
+              "proposed_value": 50.0,
+              "rationale": "I'm asserting my claim for 50% equity, which is essential for my full-time commitment to the company. (adjusted by Z3 constraint engine)"
+            }
+          ],
+          "message": "I'd like to revise the equity split to 15% for Alice, 35% for Bob, and 50% for me. This will ensure a balanced ownership structure and meet my requirements for going full-time.",
+          "reasoning": "I need to assert my equity claim to ensure I receive at least 20% equity to justify going full-time. I'll propose a revised equity split that meets my needs while considering the current standing offers."
+        }
+      ],
+      "active_proposals": {
+        "issue_equity_alice": 15.0,
+        "issue_equity_bob": 35.0,
+        "issue_equity_carol": 50.0,
+        "issue_vesting_cliff": 12.0,
+        "issue_vesting_duration": 24.0,
+        "issue_early_leave": 1.0,
+        "issue_investment_treatment": 1.0
+      },
+      "agent_emotions": {
+        "party_alice": {
+          "current_state": "calm",
+          "intensity": 0.01,
+          "triggers": {
+            "perceived lack of respect from Bob": "defensive",
+            "Carol's support for her proposals": "calm",
+            "threats to her control over the company": "anxious",
+            "offers that meet her financial expectations": "hopeful"
+          },
+          "decay_rate": 0.4,
+          "escalation_threshold": 0.7
+        },
+        "party_bob": {
+          "current_state": "calm",
+          "intensity": 0.04,
+          "triggers": {
+            "equity split discussion": "defensive",
+            "recognition of technical skills": "calm",
+            "time pressure": "anxious",
+            "alternative job offers": "hopeful"
+          },
+          "decay_rate": 0.3,
+          "escalation_threshold": 0.7
+        },
+        "party_carol": {
+          "current_state": "calm",
+          "intensity": 0.04,
+          "triggers": {
+            "perceived lack of respect for her contributions": "frustrated",
+            "equity split below 20%": "anxious",
+            "vesting schedule that favors other co-founders": "defensive"
+          },
+          "decay_rate": 0.4,
+          "escalation_threshold": 0.7
+        }
+      },
+      "trust_updates": {},
+      "zopa_estimate": {
+        "issue_equity_alice": [
+          30.0,
+          40.0
+        ],
+        "issue_equity_bob": [
+          20.0,
+          25.0
+        ],
+        "issue_equity_carol": [
+          10.0,
+          20.0
+        ],
+        "issue_vesting_cliff": [
+          0.0,
+          3.0
+        ],
+        "issue_vesting_duration": [
+          12.0,
+          18.0
+        ]
+      },
+      "round_summary": "Round 9: Alice counter issue_equity_alice=15.0, issue_equity_bob=45.0, issue_equity_carol=40.0, issue_vesting_cliff=12.0, issue_investment_treatment=1.0. Bob propose issue_equity_bob=55.0. Carol propose issue_equity_alice=15.0, issue_equity_bob=35.0, issue_equity_carol=50.0."
+    },
+    {
+      "round_number": 10,
+      "actions": [
+        {
+          "agent_id": "party_alice",
+          "action_type": "propose",
+          "channel": "main_table",
+          "target_agent_id": "party_alice",
+          "proposals": [
+            {
+              "issue_id": "issue_equity_alice",
+              "proposed_value": 15.0,
+              "rationale": "I'm proposing a 5% increase in my equity share to reflect my contributions to the company (adjusted by Z3 constraint engine)"
+            },
+            {
+              "issue_id": "issue_equity_bob",
+              "proposed_value": 45.0,
+              "rationale": "I'm willing to compromise on Bob's equity share to 35% (adjusted by Z3 constraint engine)"
+            },
+            {
+              "issue_id": "issue_equity_carol",
+              "proposed_value": 40.0,
+              "rationale": "I'm proposing a 5% decrease in Carol's equity share to reflect my concerns about her level of involvement (adjusted by Z3 constraint engine)"
+            },
+            {
+              "issue_id": "issue_investment_treatment",
+              "proposed_value": 1.0,
+              "rationale": "I want to make it clear that my $50K investment should be treated as equity"
+            }
+          ],
+          "message": "I'm proposing a 5% increase in my equity share to 20%, and I'm willing to compromise on Bob's equity share to 35% and Carol's equity share to 45%. I also want to clarify that my $50K investment should be treated as equity.",
+          "reasoning": "I need to maintain my control and maximize my financial return. My current equity share is 15% and I'm not willing to give up more."
+        },
+        {
+          "agent_id": "party_bob",
+          "action_type": "propose",
+          "channel": "main_table",
+          "target_agent_id": "party_alice",
+          "proposals": [
+            {
+              "issue_id": "issue_equity_bob",
+              "proposed_value": 58.0,
+              "rationale": "I've been the driving force behind the technical direction of the company, and I believe my equity share should reflect that. (adjusted by Z3 constraint engine)"
+            }
+          ],
+          "message": "I'd like to propose a slight adjustment to the equity share. Considering my significant contributions to the company's technical direction, I think a 58% equity share would be more fitting.",
+          "reasoning": "I think I should push for a higher equity share to reflect my technical contributions. Given the current offers, I feel I'm undervalued. I also need to consider my walk-away alternative, but for now, I'll try to negotiate a better deal."
+        },
+        {
+          "agent_id": "party_carol",
+          "action_type": "propose",
+          "channel": "main_table",
+          "target_agent_id": null,
+          "proposals": [
+            {
+              "issue_id": "issue_equity_carol",
+              "proposed_value": 25.0,
+              "rationale": "I believe this is a fair share given my contributions and role in the company. (adjusted by Z3 constraint engine)"
+            },
+            {
+              "issue_id": "issue_vesting_cliff",
+              "proposed_value": 12.0,
+              "rationale": "This vesting schedule cliff seems reasonable, but I want to make sure it's not too aggressive."
+            }
+          ],
+          "message": "I'm open to finding a fair share of equity for everyone, but 25% is a minimum for me to consider going full-time. Let's discuss the vesting schedule and make sure it protects everyone's interests.",
+          "reasoning": "I'm thinking that 25% equity is a fair ask given my contributions and the importance of my role as COO. I also want to push for a vesting schedule that protects everyone's interests. Alice and Bob seem to be open to compromise, so I'll try to find a middle ground."
+        }
+      ],
+      "active_proposals": {
+        "issue_equity_alice": 15.0,
+        "issue_equity_bob": 58.0,
+        "issue_equity_carol": 25.0,
+        "issue_vesting_cliff": 12.0,
+        "issue_vesting_duration": 24.0,
+        "issue_early_leave": 1.0,
+        "issue_investment_treatment": 1.0
+      },
+      "agent_emotions": {
+        "party_alice": {
+          "current_state": "calm",
+          "intensity": 0.01,
+          "triggers": {
+            "perceived lack of respect from Bob": "defensive",
+            "Carol's support for her proposals": "calm",
+            "threats to her control over the company": "anxious",
+            "offers that meet her financial expectations": "hopeful"
+          },
+          "decay_rate": 0.4,
+          "escalation_threshold": 0.7
+        },
+        "party_bob": {
+          "current_state": "calm",
+          "intensity": 0.02,
+          "triggers": {
+            "equity split discussion": "defensive",
+            "recognition of technical skills": "calm",
+            "time pressure": "anxious",
+            "alternative job offers": "hopeful"
+          },
+          "decay_rate": 0.3,
+          "escalation_threshold": 0.7
+        },
+        "party_carol": {
+          "current_state": "calm",
+          "intensity": 0.01,
+          "triggers": {
+            "perceived lack of respect for her contributions": "frustrated",
+            "equity split below 20%": "anxious",
+            "vesting schedule that favors other co-founders": "defensive"
+          },
+          "decay_rate": 0.4,
+          "escalation_threshold": 0.7
+        }
+      },
+      "trust_updates": {},
+      "zopa_estimate": {
+        "issue_equity_alice": [
+          30.0,
+          40.0
+        ],
+        "issue_equity_bob": [
+          20.0,
+          25.0
+        ],
+        "issue_equity_carol": [
+          10.0,
+          20.0
+        ],
+        "issue_vesting_cliff": [
+          0.0,
+          3.0
+        ],
+        "issue_vesting_duration": [
+          12.0,
+          18.0
+        ]
+      },
+      "round_summary": "Round 10: Alice propose issue_equity_alice=15.0, issue_equity_bob=45.0, issue_equity_carol=40.0, issue_investment_treatment=1.0. Bob propose issue_equity_bob=58.0. Carol propose issue_equity_carol=25.0, issue_vesting_cliff=12.0."
+    },
+    {
+      "round_number": 11,
+      "actions": [
+        {
+          "agent_id": "party_alice",
+          "action_type": "propose",
+          "channel": "main_table",
+          "target_agent_id": null,
+          "proposals": [
+            {
+              "issue_id": "issue_equity_alice",
+              "proposed_value": 15.0,
+              "rationale": "I've been consistent with this share, and it reflects my investment and contributions to the company."
+            },
+            {
+              "issue_id": "issue_equity_bob",
+              "proposed_value": 45.0,
+              "rationale": "This is a reasonable increase, considering Bob's technical expertise and the company's needs. (adjusted by Z3 constraint engine)"
+            },
+            {
+              "issue_id": "issue_equity_carol",
+              "proposed_value": 40.0,
+              "rationale": "This is a modest reduction from Carol's previous proposal, which still acknowledges her contributions to the company. (adjusted by Z3 constraint engine)"
+            },
+            {
+              "issue_id": "issue_vesting_cliff",
+              "proposed_value": 12.0,
+              "rationale": "A shorter vesting cliff will ensure I maintain control over the company's direction and decision-making process."
+            },
+            {
+              "issue_id": "issue_investment_treatment",
+              "proposed_value": 1.0,
+              "rationale": "I'm committed to treating my investment as equity to ensure a fair and equitable distribution of company ownership."
+            }
+          ],
+          "message": "I think we're making progress, and I'm willing to work together to reach a mutually beneficial agreement. However, I must emphasize that maintaining my current equity share and control over the company's direction are non-negotiable.",
+          "reasoning": "I'm feeling confident in my proposal. I want to maintain my current equity share while giving Bob a slight increase and limiting Carol's equity. I'll also propose a shorter vesting cliff to ensure I retain control."
+        },
+        {
+          "agent_id": "party_bob",
+          "action_type": "counter",
+          "channel": "main_table",
+          "target_agent_id": null,
+          "proposals": [
+            {
+              "issue_id": "issue_equity_bob",
+              "proposed_value": 65.0,
+              "rationale": "Given my significant contributions to the company's technical direction and my role as CTO, I believe 65% equity is a more reasonable and fair reflection of my value to the company. (adjusted by Z3 constraint engine)"
+            },
+            {
+              "issue_id": "issue_vesting_cliff",
+              "proposed_value": 6.0,
+              "rationale": "I believe a vesting cliff of 6 months is more reasonable and allows me to continue to contribute to the company's growth and development."
+            }
+          ],
+          "message": "I'm willing to compromise on the equity split, but I believe 65% is a more reasonable reflection of my value to the company. I'm also open to discussing the vesting schedule, but I think 6 months is a more reasonable cliff.",
+          "reasoning": "I need to assert my value as CTO and protect my interests in this negotiation. Given the current offers, I'm tempted to walk away, but I want to see if Alice and Carol will budge on the equity split. I'll propose a counteroffer that reflects my technical contributions to the company."
+        },
+        {
+          "agent_id": "party_carol",
+          "action_type": "propose",
+          "channel": "main_table",
+          "target_agent_id": null,
+          "proposals": [
+            {
+              "issue_id": "issue_equity_carol",
+              "proposed_value": 35.0,
+              "rationale": "After careful consideration, I believe 35% equity is a fair representation of my contributions and commitment to the company. (adjusted by Z3 constraint engine)"
+            },
+            {
+              "issue_id": "issue_vesting_cliff",
+              "proposed_value": 9.0,
+              "rationale": "A vesting schedule with a cliff of 9 months will protect everyone's interests and incentivize us to work together towards the company's growth."
+            }
+          ],
+          "message": "I'd like to propose an increase in my equity percentage to 35% and a vesting schedule with a cliff of 9 months. This will ensure a more equitable distribution of shares and protect everyone's interests.",
+          "reasoning": "Given the current standing offers and my private assessment, I believe I need to push for a more favorable equity split to justify my full-time commitment. My proposed equity percentage should reflect a significant share of the company."
+        }
+      ],
+      "active_proposals": {
+        "issue_equity_alice": 15.0,
+        "issue_equity_bob": 65.0,
+        "issue_equity_carol": 35.0,
+        "issue_vesting_cliff": 9.0,
+        "issue_vesting_duration": 24.0,
+        "issue_early_leave": 1.0,
+        "issue_investment_treatment": 1.0
+      },
+      "agent_emotions": {
+        "party_alice": {
+          "current_state": "calm",
+          "intensity": 0.04,
+          "triggers": {
+            "perceived lack of respect from Bob": "defensive",
+            "Carol's support for her proposals": "calm",
+            "threats to her control over the company": "anxious",
+            "offers that meet her financial expectations": "hopeful"
+          },
+          "decay_rate": 0.4,
+          "escalation_threshold": 0.7
+        },
+        "party_bob": {
+          "current_state": "calm",
+          "intensity": 0.01,
+          "triggers": {
+            "equity split discussion": "defensive",
+            "recognition of technical skills": "calm",
+            "time pressure": "anxious",
+            "alternative job offers": "hopeful"
+          },
+          "decay_rate": 0.3,
+          "escalation_threshold": 0.7
+        },
+        "party_carol": {
+          "current_state": "calm",
+          "intensity": 0.06,
+          "triggers": {
+            "perceived lack of respect for her contributions": "frustrated",
+            "equity split below 20%": "anxious",
+            "vesting schedule that favors other co-founders": "defensive"
+          },
+          "decay_rate": 0.4,
+          "escalation_threshold": 0.7
+        }
+      },
+      "trust_updates": {},
+      "zopa_estimate": {
+        "issue_equity_alice": [
+          30.0,
+          40.0
+        ],
+        "issue_equity_bob": [
+          20.0,
+          25.0
+        ],
+        "issue_equity_carol": [
+          10.0,
+          20.0
+        ],
+        "issue_vesting_cliff": [
+          0.0,
+          3.0
+        ],
+        "issue_vesting_duration": [
+          12.0,
+          18.0
+        ]
+      },
+      "round_summary": "Round 11: Alice propose issue_equity_alice=15.0, issue_equity_bob=45.0, issue_equity_carol=40.0, issue_vesting_cliff=12.0, issue_investment_treatment=1.0. Bob counter issue_equity_bob=65.0, issue_vesting_cliff=6.0. Carol propose issue_equity_carol=35.0, issue_vesting_cliff=9.0."
+    },
+    {
+      "round_number": 12,
+      "actions": [
+        {
+          "agent_id": "party_alice",
+          "action_type": "counter",
+          "channel": "main_table",
+          "target_agent_id": null,
+          "proposals": [
+            {
+              "issue_id": "issue_equity_alice",
+              "proposed_value": 15.0,
+              "rationale": "I'm willing to give up some equity, but I need to maintain a significant stake in the company. (adjusted by Z3 constraint engine)"
+            },
+            {
+              "issue_id": "issue_equity_bob",
+              "proposed_value": 45.0,
+              "rationale": "I think 40% is a fair share for Bob, given his role as CTO. (adjusted by Z3 constraint engine)"
+            },
+            {
+              "issue_id": "issue_equity_carol",
+              "proposed_value": 40.0,
+              "rationale": "I'm willing to give Carol a slightly larger share than my initial proposal, but I need to maintain a majority stake. (adjusted by Z3 constraint engine)"
+            },
+            {
+              "issue_id": "issue_vesting_cliff",
+              "proposed_value": 12.0,
+              "rationale": "I think the current vesting cliff is reasonable, but I need to ensure it doesn't impact my ability to maintain control over the company."
+            },
+            {
+              "issue_id": "issue_vesting_duration",
+              "proposed_value": 24.0,
+              "rationale": "I think the current vesting duration is reasonable, but I need to ensure it doesn't impact my ability to maintain control over the company."
+            },
+            {
+              "issue_id": "issue_early_leave",
+              "proposed_value": 1.0,
+              "rationale": "I think the current early leave policy is reasonable, but I need to ensure it doesn't impact my ability to maintain control over the company."
+            },
+            {
+              "issue_id": "issue_investment_treatment",
+              "proposed_value": 1.0,
+              "rationale": "I think the current investment treatment is reasonable, but I need to ensure it doesn't impact my ability to maintain control over the company."
+            }
+          ],
+          "message": "I'm willing to work towards a compromise, but I need to maintain a significant stake in the company. Let's discuss these proposals and see if we can come to an agreement.",
+          "reasoning": "I need to reassert my control over the company's direction and maintain a significant equity stake. I'll propose a counter to the current standing offers."
+        },
+        {
+          "agent_id": "party_bob",
+          "action_type": "propose",
+          "channel": "main_table",
+          "target_agent_id": "party_alice",
+          "proposals": [
+            {
+              "issue_id": "issue_equity_bob",
+              "proposed_value": 62.0,
+              "rationale": "I'm willing to compromise on my equity percentage, but I need to ensure it reflects my technical contributions and expertise. (adjusted by Z3 constraint engine)"
+            },
+            {
+              "issue_id": "issue_vesting_cliff",
+              "proposed_value": 12.0,
+              "rationale": "I'm open to a reasonable vesting schedule, but I want to maintain some flexibility for my role as CTO."
+            },
+            {
+              "issue_id": "issue_investment_treatment",
+              "proposed_value": 0.0,
+              "rationale": "I'd prefer to handle the investment as a convertible note to maintain more control over the company's financials."
+            }
+          ],
+          "message": "I believe we need to rebalance the equity percentages to reflect our individual contributions. I'm willing to compromise on my percentage, but I need to ensure it's fair and reasonable. Let's discuss the vesting schedule and investment treatment to find a solution that works for everyone.",
+          "reasoning": "I need to assert my interests and secure a significant share of equity. Given the current standing offers, I feel I am being undervalued, and it's essential to counter with a strong proposal. I will also try to address the vesting schedule and investment treatment to better align with my goals."
+        },
+        {
+          "agent_id": "party_carol",
+          "action_type": "propose",
+          "channel": "main_table",
+          "target_agent_id": "null",
+          "proposals": [
+            {
+              "issue_id": "issue_equity_alice",
+              "proposed_value": 15.0,
+              "rationale": "Alice's existing equity share remains unchanged (adjusted by Z3 constraint engine)"
+            },
+            {
+              "issue_id": "issue_equity_bob",
+              "proposed_value": 48.0,
+              "rationale": "Bob will receive a slightly reduced share to accommodate my increased equity (adjusted by Z3 constraint engine)"
+            },
+            {
+              "issue_id": "issue_equity_carol",
+              "proposed_value": 37.0,
+              "rationale": "I'm proposing a slightly increased share to reflect my full-time commitment (adjusted by Z3 constraint engine)"
+            },
+            {
+              "issue_id": "issue_vesting_cliff",
+              "proposed_value": 12.0,
+              "rationale": "A moderate vesting cliff to balance everyone's interests"
+            },
+            {
+              "issue_id": "issue_vesting_duration",
+              "proposed_value": 30.0,
+              "rationale": "A compromise on the vesting duration to accommodate Bob's concerns"
+            },
+            {
+              "issue_id": "issue_early_leave",
+              "proposed_value": 1.0,
+              "rationale": "No change to this issue"
+            },
+            {
+              "issue_id": "issue_investment_treatment",
+              "proposed_value": 1.0,
+              "rationale": "No change to this issue"
+            }
+          ],
+          "message": "Let's find a mutually beneficial solution that reflects everyone's contributions to the company. I'm willing to compromise on the vesting schedule to move forward.",
+          "reasoning": "I need to stand firm on my equity request to justify going full-time. I will propose a compromise on the vesting schedule to show my commitment to the company's success."
+        }
+      ],
+      "active_proposals": {
+        "issue_equity_alice": 15.0,
+        "issue_equity_bob": 48.0,
+        "issue_equity_carol": 37.0,
+        "issue_vesting_cliff": 12.0,
+        "issue_vesting_duration": 30.0,
+        "issue_early_leave": 1.0,
+        "issue_investment_treatment": 1.0
+      },
+      "agent_emotions": {
+        "party_alice": {
+          "current_state": "calm",
+          "intensity": 0.01,
+          "triggers": {
+            "perceived lack of respect from Bob": "defensive",
+            "Carol's support for her proposals": "calm",
+            "threats to her control over the company": "anxious",
+            "offers that meet her financial expectations": "hopeful"
+          },
+          "decay_rate": 0.4,
+          "escalation_threshold": 0.7
+        },
+        "party_bob": {
+          "current_state": "calm",
+          "intensity": 0.04,
+          "triggers": {
+            "equity split discussion": "defensive",
+            "recognition of technical skills": "calm",
+            "time pressure": "anxious",
+            "alternative job offers": "hopeful"
+          },
+          "decay_rate": 0.3,
+          "escalation_threshold": 0.7
+        },
+        "party_carol": {
+          "current_state": "calm",
+          "intensity": 0.05,
+          "triggers": {
+            "perceived lack of respect for her contributions": "frustrated",
+            "equity split below 20%": "anxious",
+            "vesting schedule that favors other co-founders": "defensive"
+          },
+          "decay_rate": 0.4,
+          "escalation_threshold": 0.7
+        }
+      },
+      "trust_updates": {},
+      "zopa_estimate": {
+        "issue_equity_alice": [
+          30.0,
+          40.0
+        ],
+        "issue_equity_bob": [
+          20.0,
+          25.0
+        ],
+        "issue_equity_carol": [
+          10.0,
+          20.0
+        ],
+        "issue_vesting_cliff": [
+          0.0,
+          3.0
+        ],
+        "issue_vesting_duration": [
+          12.0,
+          18.0
+        ]
+      },
+      "round_summary": "Round 12: Alice counter issue_equity_alice=15.0, issue_equity_bob=45.0, issue_equity_carol=40.0, issue_vesting_cliff=12.0, issue_vesting_duration=24.0, issue_early_leave=1.0, issue_investment_treatment=1.0. Bob propose issue_equity_bob=62.0, issue_vesting_cliff=12.0, issue_investment_treatment=0.0. Carol propose issue_equity_alice=15.0, issue_equity_bob=48.0, issue_equity_carol=37.0, issue_vesting_cliff=12.0, issue_vesting_duration=30.0, issue_early_leave=1.0, issue_investment_treatment=1.0."
+    },
+    {
+      "round_number": 13,
+      "actions": [
+        {
+          "agent_id": "party_alice",
+          "action_type": "propose",
+          "channel": "main_table",
+          "target_agent_id": null,
+          "proposals": [
+            {
+              "issue_id": "issue_equity_alice",
+              "proposed_value": 15.0,
+              "rationale": "I'm willing to compromise on my equity share to maintain a good relationship with Bob and Carol. (adjusted by Z3 constraint engine)"
+            },
+            {
+              "issue_id": "issue_equity_bob",
+              "proposed_value": 45.0,
+              "rationale": "Bob deserves a significant share, considering his expertise as CTO. (adjusted by Z3 constraint engine)"
+            },
+            {
+              "issue_id": "issue_equity_carol",
+              "proposed_value": 40.0,
+              "rationale": "Carol's contributions as COO are valuable, and she deserves a substantial share. (adjusted by Z3 constraint engine)"
+            }
+          ],
+          "message": "I'm willing to make some concessions to move forward. Here's my revised proposal",
+          "reasoning": "I need to maintain control and maximize my equity share. Given my current standing offers, I can afford to be slightly generous to Bob and Carol, but I must prioritize my own interests."
+        },
+        {
+          "agent_id": "party_bob",
+          "action_type": "propose",
+          "channel": "main_table",
+          "target_agent_id": "party_alice",
+          "proposals": [
+            {
+              "issue_id": "issue_equity_bob",
+              "proposed_value": 70.0,
+              "rationale": "I've brought significant technical value to the company, and I believe this reflects my contributions. (adjusted by Z3 constraint engine)"
+            }
+          ],
+          "message": "I'd like to propose a higher equity share for myself, considering my technical contributions to the company.",
+          "reasoning": "I think I can get a better deal if I keep pushing for a higher equity share. I'm calm and thinking clearly, so I'm not worried about overplaying my hand."
+        },
+        {
+          "agent_id": "party_carol",
+          "action_type": "propose",
+          "channel": "main_table",
+          "target_agent_id": "party_alice",
+          "proposals": [
+            {
+              "issue_id": "issue_equity_carol",
+              "proposed_value": 45.0,
+              "rationale": "I'm willing to consider a compromise on my equity percentage if we can find a mutually beneficial solution that allows me to contribute to the company's growth and success."
+            },
+            {
+              "issue_id": "issue_vesting_cliff",
+              "proposed_value": 9.0,
+              "rationale": "A vesting schedule with a cliff of 9 months will give everyone a chance to prove themselves and ensure that everyone's interests are protected."
+            }
+          ],
+          "message": "I'm open to finding a compromise on my equity percentage if we can find a vesting schedule that works for everyone. Can we discuss a possible compromise on 45% equity for me and a vesting schedule with a cliff of 9 months?",
+          "reasoning": "Given the current equity split, I feel that 37% is too low for me. I need at least 20% equity to justify going full-time, and I'm willing to find creative options that satisfy everyone."
+        }
+      ],
+      "active_proposals": {
+        "issue_equity_alice": 15.0,
+        "issue_equity_bob": 70.0,
+        "issue_equity_carol": 45.0,
+        "issue_vesting_cliff": 9.0,
+        "issue_vesting_duration": 30.0,
+        "issue_early_leave": 1.0,
+        "issue_investment_treatment": 1.0
+      },
+      "agent_emotions": {
+        "party_alice": {
+          "current_state": "calm",
+          "intensity": 0.01,
+          "triggers": {
+            "perceived lack of respect from Bob": "defensive",
+            "Carol's support for her proposals": "calm",
+            "threats to her control over the company": "anxious",
+            "offers that meet her financial expectations": "hopeful"
+          },
+          "decay_rate": 0.4,
+          "escalation_threshold": 0.7
+        },
+        "party_bob": {
+          "current_state": "calm",
+          "intensity": 0.02,
+          "triggers": {
+            "equity split discussion": "defensive",
+            "recognition of technical skills": "calm",
+            "time pressure": "anxious",
+            "alternative job offers": "hopeful"
+          },
+          "decay_rate": 0.3,
+          "escalation_threshold": 0.7
+        },
+        "party_carol": {
+          "current_state": "calm",
+          "intensity": 0.02,
+          "triggers": {
+            "perceived lack of respect for her contributions": "frustrated",
+            "equity split below 20%": "anxious",
+            "vesting schedule that favors other co-founders": "defensive"
+          },
+          "decay_rate": 0.4,
+          "escalation_threshold": 0.7
+        }
+      },
+      "trust_updates": {},
+      "zopa_estimate": {
+        "issue_equity_alice": [
+          30.0,
+          40.0
+        ],
+        "issue_equity_bob": [
+          20.0,
+          25.0
+        ],
+        "issue_equity_carol": [
+          10.0,
+          20.0
+        ],
+        "issue_vesting_cliff": [
+          0.0,
+          3.0
+        ],
+        "issue_vesting_duration": [
+          12.0,
+          18.0
+        ]
+      },
+      "round_summary": "Round 13: Alice propose issue_equity_alice=15.0, issue_equity_bob=45.0, issue_equity_carol=40.0. Bob propose issue_equity_bob=70.0. Carol propose issue_equity_carol=45.0, issue_vesting_cliff=9.0."
+    },
+    {
+      "round_number": 14,
+      "actions": [
+        {
+          "agent_id": "party_alice",
+          "action_type": "propose",
+          "channel": "main_table",
+          "target_agent_id": null,
+          "proposals": [
+            {
+              "issue_id": "issue_equity_alice",
+              "proposed_value": 15.0,
+              "rationale": "I deserve more equity for my investment and leadership. (adjusted by Z3 constraint engine)"
+            },
+            {
+              "issue_id": "issue_equity_bob",
+              "proposed_value": 45.0,
+              "rationale": "Bob's equity should reflect his role as CTO, but not at the expense of my share. (adjusted by Z3 constraint engine)"
+            },
+            {
+              "issue_id": "issue_equity_carol",
+              "proposed_value": 40.0,
+              "rationale": "Carol's equity should be lower to reflect her role as COO and my investment. (adjusted by Z3 constraint engine)"
+            }
+          ],
+          "message": "I expect the equity split to reflect my investment and leadership. I propose 25% for myself, 30% for Bob, and 45% for Carol.",
+          "reasoning": "I need to push for more equity and maintain my control over the company. I'm in a strong position, so I can afford to make a tough proposal."
+        },
+        {
+          "agent_id": "party_bob",
+          "action_type": "propose",
+          "channel": "main_table",
+          "target_agent_id": "null",
+          "proposals": [
+            {
+              "issue_id": "issue_equity_bob",
+              "proposed_value": 72.0,
+              "rationale": "Given my technical expertise and efforts, I believe a 72% equity share is a fair representation of my value to the company. (adjusted by Z3 constraint engine)"
+            },
+            {
+              "issue_id": "issue_vesting_cliff",
+              "proposed_value": 6.0,
+              "rationale": "A vesting cliff of 6 months will ensure that my equity is tied to my continued contributions and commitment to the company."
+            },
+            {
+              "issue_id": "issue_investment_treatment",
+              "proposed_value": 0.0,
+              "rationale": "Treating Alice's $50K investment as a convertible note is more beneficial for the company's financial health and my role as CTO."
+            }
+          ],
+          "message": "I'm proposing a 72% equity share for myself, a vesting cliff of 6 months, and treating Alice's investment as a convertible note. I believe this offers a fair balance of interests and reflects my value to the company.",
+          "reasoning": "I need to assert my interest in a significant equity share to reflect my technical contributions and maintain control over the company's technical direction. I'll propose a slight increase in my equity share, while also addressing the vesting schedule and investment treatment to balance my interests."
+        },
+        {
+          "agent_id": "party_carol",
+          "action_type": "propose",
+          "channel": "main_table",
+          "target_agent_id": null,
+          "proposals": [
+            {
+              "issue_id": "issue_equity_carol",
+              "proposed_value": 50.0,
+              "rationale": "I believe my contributions warrant a larger equity share. (adjusted by Z3 constraint engine)"
+            }
+          ],
+          "message": "I'd like to propose a larger equity share for myself to reflect my contributions to the company.",
+          "reasoning": "I need to push for a larger equity share to justify my full-time commitment, but I also want to find a solution that works for everyone. I'll propose a larger equity share for myself and see how the other parties react."
+        }
+      ],
+      "active_proposals": {
+        "issue_equity_alice": 15.0,
+        "issue_equity_bob": 72.0,
+        "issue_equity_carol": 50.0,
+        "issue_vesting_cliff": 6.0,
+        "issue_vesting_duration": 30.0,
+        "issue_early_leave": 1.0,
+        "issue_investment_treatment": 0.0
+      },
+      "agent_emotions": {
+        "party_alice": {
+          "current_state": "calm",
+          "intensity": 0.01,
+          "triggers": {
+            "perceived lack of respect from Bob": "defensive",
+            "Carol's support for her proposals": "calm",
+            "threats to her control over the company": "anxious",
+            "offers that meet her financial expectations": "hopeful"
+          },
+          "decay_rate": 0.4,
+          "escalation_threshold": 0.7
+        },
+        "party_bob": {
+          "current_state": "calm",
+          "intensity": 0.01,
+          "triggers": {
+            "equity split discussion": "defensive",
+            "recognition of technical skills": "calm",
+            "time pressure": "anxious",
+            "alternative job offers": "hopeful"
+          },
+          "decay_rate": 0.3,
+          "escalation_threshold": 0.7
+        },
+        "party_carol": {
+          "current_state": "calm",
+          "intensity": 0.01,
+          "triggers": {
+            "perceived lack of respect for her contributions": "frustrated",
+            "equity split below 20%": "anxious",
+            "vesting schedule that favors other co-founders": "defensive"
+          },
+          "decay_rate": 0.4,
+          "escalation_threshold": 0.7
+        }
+      },
+      "trust_updates": {},
+      "zopa_estimate": {
+        "issue_equity_alice": [
+          30.0,
+          40.0
+        ],
+        "issue_equity_bob": [
+          20.0,
+          25.0
+        ],
+        "issue_equity_carol": [
+          10.0,
+          20.0
+        ],
+        "issue_vesting_cliff": [
+          0.0,
+          3.0
+        ],
+        "issue_vesting_duration": [
+          12.0,
+          18.0
+        ]
+      },
+      "round_summary": "Round 14: Alice propose issue_equity_alice=15.0, issue_equity_bob=45.0, issue_equity_carol=40.0. Bob propose issue_equity_bob=72.0, issue_vesting_cliff=6.0, issue_investment_treatment=0.0. Carol propose issue_equity_carol=50.0."
+    },
+    {
+      "round_number": 15,
+      "actions": [
+        {
+          "agent_id": "party_alice",
+          "action_type": "counter",
+          "channel": "main_table",
+          "target_agent_id": "party_bob",
+          "proposals": [
+            {
+              "issue_id": "issue_equity_bob",
+              "proposed_value": 45.0,
+              "rationale": "Bob's equity share should be smaller to ensure my control and maximize my return"
+            },
+            {
+              "issue_id": "issue_vesting_cliff",
+              "proposed_value": 6.0,
+              "rationale": "The vesting schedule cliff should remain at 6 months to maintain alignment with my goals"
+            }
+          ],
+          "message": "I'm willing to compromise on Bob's equity share, but I need to see a more sustainable vesting schedule. Let's discuss this further.",
+          "reasoning": "I'm thinking about how to maintain control and maximize my return on investment. I'll push for a smaller equity share for Bob and Carol, and keep the vesting schedule cliff at 6 months."
+        },
+        {
+          "agent_id": "party_bob",
+          "action_type": "propose",
+          "channel": "main_table",
+          "target_agent_id": null,
+          "proposals": [
+            {
+              "issue_id": "issue_equity_bob",
+              "proposed_value": 75.0,
+              "rationale": "I believe my technical contributions warrant a higher equity share, aligning with the competitor's offer. (adjusted by Z3 constraint engine)"
+            },
+            {
+              "issue_id": "issue_investment_treatment",
+              "proposed_value": 1.0,
+              "rationale": "Treating Alice's investment as equity ensures fairness and reflects the company's growth prospects."
+            }
+          ],
+          "message": "I'm proposing an increase in my equity share to 75% and treating Alice's investment as equity, ensuring fairness and growth prospects.",
+          "reasoning": "I need to push for a higher equity share to match the competitor's offer and maintain control over the technical direction. I'll propose a small increase in equity and revisit the investment treatment to ensure it's fair."
+        },
+        {
+          "agent_id": "party_carol",
+          "action_type": "propose",
+          "channel": "main_table",
+          "target_agent_id": null,
+          "proposals": [
+            {
+              "issue_id": "issue_equity_carol",
+              "proposed_value": 25.0,
+              "rationale": "I'm proposing a 25% equity share for myself, which is a reasonable increase from the current 15%. This will give me the necessary leverage to justify my full-time commitment. (adjusted by Z3 constraint engine)"
+            },
+            {
+              "issue_id": "issue_vesting_cliff",
+              "proposed_value": 9.0,
+              "rationale": "I'm suggesting a vesting schedule cliff of 9 months, which is a compromise between the current 6 months and the original 12 months proposed by Alice."
+            }
+          ],
+          "message": "I'm proposing a 25% equity share for myself and a vesting schedule cliff of 9 months. I believe this is a fair compromise that will allow us to move forward together.",
+          "reasoning": "I need to push for a higher equity share to justify my full-time commitment. I'll propose a higher equity percentage for myself while trying to find a compromise with Alice and Bob. I want to keep the vesting schedule flexible to accommodate everyone's interests."
+        }
+      ],
+      "active_proposals": {
+        "issue_equity_alice": 15.0,
+        "issue_equity_bob": 75.0,
+        "issue_equity_carol": 25.0,
+        "issue_vesting_cliff": 9.0,
+        "issue_vesting_duration": 30.0,
+        "issue_early_leave": 1.0,
+        "issue_investment_treatment": 1.0
+      },
+      "agent_emotions": {
+        "party_alice": {
+          "current_state": "calm",
+          "intensity": 0.01,
+          "triggers": {
+            "perceived lack of respect from Bob": "defensive",
+            "Carol's support for her proposals": "calm",
+            "threats to her control over the company": "anxious",
+            "offers that meet her financial expectations": "hopeful"
+          },
+          "decay_rate": 0.4,
+          "escalation_threshold": 0.7
+        },
+        "party_bob": {
+          "current_state": "calm",
+          "intensity": 0.04,
+          "triggers": {
+            "equity split discussion": "defensive",
+            "recognition of technical skills": "calm",
+            "time pressure": "anxious",
+            "alternative job offers": "hopeful"
+          },
+          "decay_rate": 0.3,
+          "escalation_threshold": 0.7
+        },
+        "party_carol": {
+          "current_state": "calm",
+          "intensity": 0.04,
+          "triggers": {
+            "perceived lack of respect for her contributions": "frustrated",
+            "equity split below 20%": "anxious",
+            "vesting schedule that favors other co-founders": "defensive"
+          },
+          "decay_rate": 0.4,
+          "escalation_threshold": 0.7
+        }
+      },
+      "trust_updates": {},
+      "zopa_estimate": {
+        "issue_equity_alice": [
+          30.0,
+          40.0
+        ],
+        "issue_equity_bob": [
+          20.0,
+          25.0
+        ],
+        "issue_equity_carol": [
+          10.0,
+          20.0
+        ],
+        "issue_vesting_cliff": [
+          0.0,
+          3.0
+        ],
+        "issue_vesting_duration": [
+          12.0,
+          18.0
+        ]
+      },
+      "round_summary": "Round 15: Alice counter issue_equity_bob=45.0, issue_vesting_cliff=6.0. Bob propose issue_equity_bob=75.0, issue_investment_treatment=1.0. Carol propose issue_equity_carol=25.0, issue_vesting_cliff=9.0."
+    }
+  ],
+  "final_agreement": null,
+  "agreement_reached": false,
+  "termination_reason": "max_rounds",
+  "total_rounds": 15,
+  "metadata": {}
+}
